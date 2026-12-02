@@ -62,8 +62,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-
-          <p className="mt-4 text-xs text-cream/60">Official contact links coming soon.</p>
         </div>
       </div>
 
