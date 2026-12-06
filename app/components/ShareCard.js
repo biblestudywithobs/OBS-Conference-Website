@@ -163,7 +163,7 @@ export default function ShareCard({ defaultName = "" }) {
     setBusy(true);
     try {
       const file = new File([await blob()], "obs-conference-27.jpg", { type: "image/jpeg" });
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text: "I’ve registered for the OBS Conference 2027! Register free: https://conference.biblestudywithobs.com" });
       else await download();
     } catch (e) { if (e?.name !== "AbortError") await download(); }
     finally { setBusy(false); }
