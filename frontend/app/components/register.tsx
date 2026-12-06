@@ -6,9 +6,31 @@ const cities = [
   "Port Harcourt", "Sokoto", "Uyo", "Warri", "Yola",
 ];
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 const merch = ["Branded bottle", "OBS T-shirt", "Branded jotter", "Pen"];
+
+// Merch line icons (same as obsconference.netlify.app: 24px grid, 1.7 stroke)
+const merchIcons: Record<string, ReactNode> = {
+  "Branded bottle": <path d="M12 2c0 6-8 9-8 14a8 8 0 0 0 16 0c0-5-8-8-8-14Z" />,
+  "OBS T-shirt": <path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z" />,
+  "Branded jotter": (
+    <>
+      <rect x="5" y="3" width="15" height="18" rx="2" />
+      <path d="M9 3v18M2 7h5m-5 5h5m-5 5h5" />
+    </>
+  ),
+  Pen: <path d="m15 4 5 5M4 20l4-1L21 6l-4-4L4 15v5ZM12 21h9" />,
+};
+
+function MerchIcon({ item }: { item: string }) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {merchIcons[item]}
+    </svg>
+  );
+}
 
 const inputClass =
   "mt-1 w-full rounded-sm border border-green/20 bg-white/60 px-3 py-2.5 text-sm font-normal text-ink outline-none placeholder:text-green/40 focus:border-green focus:ring-2 focus:ring-green/30";
@@ -171,9 +193,10 @@ export default function Register() {
                   {merch.map((item) => (
                     <label
                       key={item}
-                      className="flex cursor-pointer items-center justify-center rounded-sm border border-green/20 bg-white/60 px-2 py-5 text-center text-xs font-semibold text-green has-checked:border-green has-checked:bg-green has-checked:text-cream"
+                      className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border border-green/20 bg-white/60 px-2 py-5 text-center text-xs font-semibold text-green has-checked:border-green has-checked:bg-green has-checked:text-cream"
                     >
                       <input type="radio" name="merch" value={item} required className="sr-only" />
+                      <MerchIcon item={item} />
                       {item}
                     </label>
                   ))}
