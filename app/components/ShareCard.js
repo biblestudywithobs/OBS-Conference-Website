@@ -190,7 +190,7 @@ export default function ShareCard({ defaultName = "" }) {
             <div className="sc-search">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input id="sc-verse" className="sc-input" value={query} autoComplete="off" spellCheck={false}
-                placeholder="Words, topic or reference"
+                placeholder="e.g. John 3:16"
                 role="combobox" aria-expanded={open && suggestions.length > 0} aria-controls="sc-suggest" aria-autocomplete="list"
                 aria-activedescendant={open && active >= 0 ? `sc-opt-${active}` : undefined}
                 onChange={(e) => { setQuery(e.target.value); setPicked(""); }}
