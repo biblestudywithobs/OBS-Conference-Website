@@ -92,7 +92,11 @@ const SECTIONS = [
 ];
 
 // Official links: fill in when available; until then the icons show as "coming soon".
-const SOCIAL_LINKS = { Instagram: null, YouTube: null, WhatsApp: null };
+const SOCIAL_LINKS = {
+  Instagram: "https://www.instagram.com/openbibleschool",
+  LinkedIn: "https://www.linkedin.com/company/bible-study-with-obs/",
+  TikTok: "https://www.tiktok.com/@openbibleschool",
+};
 
 function PrimaryAction({ children, href = "#register" }) {
   return <a href={href} className="primary-action">{children}<ArrowUpRight size={18} /></a>;
@@ -233,7 +237,7 @@ function SocialIcons() {
         const href = SOCIAL_LINKS[name];
         const style = { "--social-icon": `url("${uri}")` };
         return href ? (
-          <a key={name} href={href} aria-label={name} className="social-icon" style={style}><span aria-hidden="true" /></a>
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open Bible School on ${name}`} className="social-icon" style={style}><span aria-hidden="true" /></a>
         ) : (
           <span key={name} role="img" aria-label={`${name} — official link coming soon`} title={`${name} — official link coming soon`}
             className="social-icon unavailable" style={style}><span aria-hidden="true" /></span>
@@ -389,7 +393,6 @@ export default function Site() {
             <p className="eyebrow">STAY IN THE CONVERSATION</p>
             <p><a href="mailto:conference@biblestudywithobs.com">conference@biblestudywithobs.com</a><br />Samuel · <a href="tel:+2347018035589">0701 803 5589</a></p>
             <SocialIcons />
-            <p className="small-note">Official contact links coming soon.</p>
           </div>
           <div className="footer-bottom">
             <span>© 2027 Open Bible School</span>

@@ -181,7 +181,7 @@ root app and the folder is removed.
 - [ ] Facilitator names and photos
 - [x] Venue: Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria
 - [x] Contact: conference@biblestudywithobs.com · Samuel 0701 803 5589
-- [ ] Real social links on the live site (Instagram, YouTube, WhatsApp)
+- [x] Social links: Instagram, LinkedIn, TikTok
 - [ ] Decide on hosting (e.g. Vercel) and a domain
 - [ ] Retire the `frontend/` version
 
