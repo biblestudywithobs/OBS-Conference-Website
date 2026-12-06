@@ -24,7 +24,7 @@ export default function Registered() {
       </header>
       <main className="registered-main">
         {data === undefined ? null : data ? (
-          <SuccessPanel ok seat={data.seat} name={data.name} headingRef={headingRef} againHref="/#register" />
+          <SuccessPanel ok={!data.already} seat={data.seat} message={data.message} name={data.name} headingRef={headingRef} againHref="/#register" />
         ) : (
           <div className="registration-form success-state">
             <h3>REGISTER FOR OBS CONFERENCE ’27</h3>

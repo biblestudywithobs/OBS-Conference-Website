@@ -66,16 +66,15 @@ export default function RegisterForm() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        // On phones the confirmation gets its own page.
-        if (matchMedia("(max-width: 700px)").matches) {
-          try { sessionStorage.setItem("obs-registered", JSON.stringify({ name: values.name, seat: data.seat || "" })); } catch {}
-          router.push("/registered");
-          return;
-        }
-        setSeat(data.seat || ""); setStatus("success");
+      const already = !res.ok && data.error === "already_registered";
+      // On phones and tablets the confirmation gets its own page.
+      if ((res.ok || already) && matchMedia("(max-width: 1100px), (pointer: coarse)").matches) {
+        try { sessionStorage.setItem("obs-registered", JSON.stringify({ name: values.name, seat: data.seat || "", already, message: data.message || "" })); } catch {}
+        router.push("/registered");
+        return;
       }
-      else if (data.error === "already_registered") { setMessage(data.message); setStatus("already"); }
+      if (res.ok) { setSeat(data.seat || ""); setStatus("success"); }
+      else if (already) { setMessage(data.message); setStatus("already"); }
       else { setMessage(data.message || "Something went wrong. Please try again."); setStatus("error"); }
     } catch {
       setMessage("We couldn’t reach the server. Check your connection and try again.");
