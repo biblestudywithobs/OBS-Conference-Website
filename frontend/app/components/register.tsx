@@ -142,7 +142,7 @@ export default function Register() {
             understand His Word more deeply. We would love to have you with us.
           </p>
           <ul className="mt-8 space-y-3 border-t border-cream/20 pt-6 text-sm">
-            <li>January 2, 2027 · 9 AM–5 PM WAT</li>
+            <li>January 9, 2027 · 9 AM–5 PM WAT</li>
             <li>Ibadan, Nigeria</li>
             <li>Registration is FREE</li>
           </ul>

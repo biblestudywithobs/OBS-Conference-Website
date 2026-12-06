@@ -9,7 +9,7 @@ const lora = Lora({ subsets: ["latin"], variable: "--font-lora" });
 export const metadata: Metadata = {
   title: "OBS Conference ’27",
   description:
-    "Enter the Word. Find your place. OBS Conference ’27 — January 2, 2027, Ibadan, Nigeria.",
+    "Enter the Word. Find your place. OBS Conference ’27 — January 9, 2027, Ibadan, Nigeria.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

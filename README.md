@@ -3,7 +3,7 @@
 The website for **OBS Conference ’27**, a one-day gathering by Open Bible School.
 
 > Bring your Bible. Bring your questions. Come as you are.
-> **January 2, 2027 · 9 AM–5 PM WAT · Ibadan, Nigeria · Registration is free**
+> **January 9, 2027 · 9 AM–5 PM WAT · Ibadan, Nigeria · Registration is free**
 
 A single landing page: hero, conference overview (our story and vision), what to
 expect, facilitators, registration form and footer.

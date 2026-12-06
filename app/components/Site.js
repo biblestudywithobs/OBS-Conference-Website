@@ -101,7 +101,7 @@ function PrimaryAction({ children, href = "#register" }) {
 function Facts() {
   return (
     <dl className="b-facts">
-      {[["WHEN", "January 2, 2027"], ["TIME", "9 AM–5 PM WAT"], ["WHERE", "Ibadan, Nigeria"], ["YOUR INVITATION", "Registration is FREE"]].map(([k, v]) => (
+      {[["WHEN", "January 9, 2027"], ["TIME", "9 AM–5 PM WAT"], ["WHERE", "Ibadan, Nigeria"], ["YOUR INVITATION", "Registration is FREE"]].map(([k, v]) => (
         <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
       ))}
     </dl>
@@ -367,7 +367,7 @@ export default function Site() {
             <h2 id="register-heading" tabIndex={-1}>{COPY.registrationHeading}</h2>
             <p>{COPY.registration}</p>
             <ul className="visit-details">
-              <li><Calendar />January 2, 2027 · 9 AM–5 PM WAT</li>
+              <li><Calendar />January 9, 2027 · 9 AM–5 PM WAT</li>
               <li><Pin />Ibadan, Nigeria</li>
               <li><Ticket />Registration is FREE</li>
             </ul>
@@ -384,7 +384,7 @@ export default function Site() {
           </div>
           <div>
             <p className="eyebrow">MAKE A DAY OF IT</p>
-            <p>January 2, 2027<br />9 AM–5 PM WAT<br />Ibadan, Nigeria</p>
+            <p>January 9, 2027<br />9 AM–5 PM WAT<br />Ibadan, Nigeria</p>
             <p className="small-note">Venue announcement coming soon.</p>
           </div>
           <div>

@@ -35,7 +35,7 @@ export default function Footer() {
             Make a day of it
           </h4>
           <ul className="mt-3 space-y-1 text-sm text-cream/80">
-            <li>January 2, 2027</li>
+            <li>January 9, 2027</li>
             <li>9 AM–5 PM WAT</li>
             <li>Ibadan, Nigeria</li>
             <li className="text-xs text-cream/60">Venue announcement coming soon.</li>
