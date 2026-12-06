@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import ShareCard from "./ShareCard";
 import { Alert, ArrowUpRight, Bottle, Check, Jotter, Pen, Spinner, Undo } from "./icons";
 
 const ORDER = ["name", "email", "phone", "city", "firstTime", "accommodation", "merch"];
@@ -121,6 +122,7 @@ export default function RegisterForm() {
         )}
         <p>{ok ? "Your place is saved. We’ve sent a confirmation with your seat number to your email. Please keep it for check-in." : message}</p>
         <p className="eyebrow">JANUARY 9, 2027 · 9 AM–5 PM WAT<br />SCRIPTURE UNION HOUSE, SAMONDA, IBADAN</p>
+        {ok && <ShareCard defaultName={values.name} />}
         <button className="primary-action" onClick={again}>Register someone else <Undo size={18} /></button>
       </div>
     );
