@@ -99,8 +99,12 @@ function Overview() {
         <h2 id="threshold-heading">CONFERENCE OVERVIEW</h2>
       </div>
       <div className="overview-video">
-        <video controls playsInline preload="metadata" poster="/assets/conference-overview-poster.jpg">
+        <video className="overview-video-desktop" controls playsInline preload="metadata" poster="/assets/conference-overview-poster.jpg">
           <source src="/assets/conference-overview.mp4" type="video/mp4" />
+          Your browser can’t play this video.
+        </video>
+        <video className="overview-video-mobile" controls playsInline preload="metadata" poster="/assets/conference-overview-mobile-poster.jpg">
+          <source src="/assets/conference-overview-mobile.mp4" type="video/mp4" />
           Your browser can’t play this video.
         </video>
       </div>

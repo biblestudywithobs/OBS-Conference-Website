@@ -2572,3 +2572,10 @@ a.social-icon:focus-visible {
   border-radius: 6px;
   object-fit: cover;
 }
+
+/* Overview video: upright clip on phones, widescreen (blurred sides) on desktop */
+.overview-video .overview-video-mobile { display: none; }
+@media (width<=700px) {
+  .overview-video .overview-video-desktop { display: none; }
+  .overview-video .overview-video-mobile { display: block; max-width: 420px; aspect-ratio: 9 / 16; }
+}
