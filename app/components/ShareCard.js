@@ -1,256 +1,243 @@
 "use client";
-// "I have registered" share card: verse (bible-api.com) + optional photo → 1080×1920 image
-// for WhatsApp status / Instagram stories. Everything is drawn in the browser; the photo never
-// leaves the device.
-import { useEffect, useMemo, useRef, useState } from "react";
+// "I have registered" share card → 1080×1920 image for WhatsApp status / Instagram stories.
+// Verse search: Qwen 3 suggests references (/api/verse-suggest); the verse text itself always
+// comes from bible-api.com. The photo is drawn in the browser and never leaves the device.
+import { useEffect, useRef, useState } from "react";
 
-const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
 const TRANSLATIONS = [["kjv", "KJV"], ["web", "WEB"], ["bbe", "BBE"]];
-const SITE = "conference.biblestudywithobs.com";
-const C = { forest: "#0b1f14", green: "#1f4a2e", greenText: "#1f6b3a", red: "#c8372d", gold: "#e9b949", sand: "#f2e3c3", paper: "#fffdf7", details: "#f6ecd6", ink: "#1b1b1b", muted: "#5c5c52" };
+const C = { forest: "#0b1f14", green: "#1f4a2e", red: "#c8372d", gold: "#e9b949", sand: "#f2e3c3", ink: "#1b1b1b" };
 const W = 1080, H = 1920;
-const REF_RE = /^\s*((?:[123]\s?)?[a-z][a-z ]*?)\s*(\d+)\s*:\s*(\d+)(?:\s*-\s*(\d+))?\s*$/i;
+const REF_RE = /^\s*((?:[123]\s?)?[a-z][a-z ]*?)\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?\s*$/i;
+const DEFAULT_VERSE = { text: "Thy word is a lamp unto my feet, and a light unto my path.", reference: "Psalm 119:105" };
 
-function loadImage(src) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-}
+const loadImage = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 
 function wrap(ctx, text, maxW) {
-  const words = text.split(/\s+/), lines = [];
-  let line = "";
-  for (const w of words) {
-    const t = line ? line + " " + w : w;
+  const lines = []; let line = "";
+  for (const w of text.split(/\s+/)) {
+    const t = line ? `${line} ${w}` : w;
     if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t;
   }
   if (line) lines.push(line);
   return lines;
 }
 
-function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
-
-async function draw(canvas, { name, verse, reference, photo }) {
-  await Promise.all([
-    document.fonts.load('400 100px "Bebas Neue"'),
-    document.fonts.load('700 30px Montserrat'),
-    document.fonts.load('400 30px Montserrat'),
-    document.fonts.load('italic 500 30px Montserrat'),
-    document.fonts.load('500 30px Montserrat'),
-  ]).catch(() => {});
-  const [logo, envelope] = await Promise.all([loadImage("/assets/obs-logo-gold.png"), loadImage("/email/envelope.png")]).catch(() => []);
+async function draw(canvas, { name, verse, photo }) {
+  await Promise.all(['400 100px "Bebas Neue"', "italic 500 40px Montserrat", "700 30px Montserrat"].map((f) => document.fonts.load(f))).catch(() => {});
+  const envelope = await loadImage("/email/envelope.png").catch(() => null);
   const ctx = canvas.getContext("2d");
   const DISPLAY = '"Bebas Neue", Impact, sans-serif', BODY = "Montserrat, Arial, sans-serif";
-  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "center"; ctx.letterSpacing = "0px";
 
-  // background + header
-  ctx.fillStyle = C.forest; ctx.fillRect(0, 0, W, H);
-  if (logo) { const lh = 54, lw = (logo.width / logo.height) * lh; ctx.drawImage(logo, 70, 70, lw, lh); }
-  ctx.fillStyle = C.paper; ctx.font = `700 34px ${BODY}`; ctx.fillText("Conference ’27", 70 + 120, 111);
-  ctx.fillStyle = C.gold; ctx.font = `600 24px ${BODY}`; ctx.textAlign = "right";
-  ctx.letterSpacing = "4px"; ctx.fillText("I’M REGISTERED", W - 70, 108); ctx.textAlign = "left";
+  ctx.fillStyle = C.sand; ctx.fillRect(0, 0, W, H);
 
-  // hero panel: title, then photo (or envelope) + name
-  const px = 50, pw = W - 100;
-  ctx.fillStyle = C.sand; ctx.fillRect(px, 180, pw, 800);
-  ctx.fillStyle = C.greenText; ctx.font = `700 26px ${BODY}`; ctx.letterSpacing = "5px";
-  ctx.fillText("SEE YOU AT OBS CONFERENCE ’27", px + 60, 260);
-  ctx.letterSpacing = "0px";
-  ctx.font = `400 168px ${DISPLAY}`;
-  ctx.fillStyle = C.green; ctx.fillText("I HAVE", px + 60, 420);
-  ctx.fillStyle = C.red; ctx.fillText("REGISTERED.", px + 60, 570);
+  // headline
+  ctx.font = `400 170px ${DISPLAY}`;
+  ctx.fillStyle = C.green; ctx.fillText("I HAVE", W / 2, 250);
+  ctx.fillStyle = C.red; ctx.fillText("REGISTERED.", W / 2, 410);
 
-  const bx = px + 60, by = 620, bw = 280, bh = 310;
+  // photo — the hero of the card
+  const bx = 90, by = 470, bw = W - 180, bh = 960, r = 40;
+  ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, r); ctx.clip();
   if (photo) {
     const s = Math.max(bw / photo.width, bh / photo.height), sw = bw / s, sh = bh / s;
-    ctx.save(); rr(ctx, bx, by, bw, bh, 24); ctx.clip();
     ctx.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, bx, by, bw, bh);
-    ctx.restore();
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 8; rr(ctx, bx, by, bw, bh, 24); ctx.stroke();
-  } else if (envelope) {
-    const eh = (envelope.height / envelope.width) * bw;
-    ctx.drawImage(envelope, bx, by + (bh - eh) / 2, bw, eh);
+  } else {
+    ctx.fillStyle = C.forest; ctx.fillRect(bx, by, bw, bh);
+    if (envelope) { const ew = 520, eh = (envelope.height / envelope.width) * ew; ctx.drawImage(envelope, (W - ew) / 2, by + (bh - eh) / 2, ew, eh); }
   }
-  const nx = bx + bw + 50, nw = px + pw - 60 - nx;
+  ctx.restore();
+  ctx.lineWidth = 10; ctx.strokeStyle = C.forest; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, r); ctx.stroke();
+
+  // name
+  let y = by + bh + 120;
   if (name) {
-    let ns = 96; ctx.font = `400 ${ns}px ${DISPLAY}`;
-    while (ctx.measureText(name.toUpperCase()).width > nw && ns > 48) { ns -= 4; ctx.font = `400 ${ns}px ${DISPLAY}`; }
-    ctx.fillStyle = C.green; ctx.fillText(name.toUpperCase(), nx, by + 150);
-  }
-  ctx.fillStyle = C.ink; ctx.font = `500 30px ${BODY}`;
-  wrap(ctx, name ? "is coming to OBS Conference ’27. Will you join me?" : "I’m coming to OBS Conference ’27. Will you join me?", nw)
-    .forEach((l, i) => ctx.fillText(l, nx, by + (name ? 210 : 120) + i * 44));
+    let ns = 120; ctx.font = `400 ${ns}px ${DISPLAY}`;
+    while (ctx.measureText(name.toUpperCase()).width > W - 160 && ns > 60) { ns -= 6; ctx.font = `400 ${ns}px ${DISPLAY}`; }
+    ctx.fillStyle = C.green; ctx.fillText(name.toUpperCase(), W / 2, y);
+    y += 70;
+  } else y -= 30;
 
-  // verse panel
-  let y = 980;
-  ctx.fillStyle = C.paper; ctx.fillRect(px, y, pw, 520);
-  ctx.fillStyle = C.greenText; ctx.font = `700 24px ${BODY}`; ctx.letterSpacing = "5px";
-  ctx.fillText("A WORD I’M HOLDING ON TO", px + 60, y + 80); ctx.letterSpacing = "0px";
-  const text = verse ? `“${verse.trim()}”` : "“Thy word is a lamp unto my feet, and a light unto my path.”";
-  const ref = verse ? reference : "Psalm 119:105 (KJV)";
-  let size = 46, lines;
-  do { ctx.font = `italic 500 ${size}px ${BODY}`; lines = wrap(ctx, text, pw - 120); size -= 2; }
-  while (lines.length * size * 1.4 > 300 && size > 22);
+  // verse
+  const v = verse || DEFAULT_VERSE;
+  const room = H - 90 - y - 50;
+  let size = 40, lines;
+  do { ctx.font = `italic 500 ${size}px ${BODY}`; lines = wrap(ctx, `“${v.text}”`, W - 200); size -= 2; }
+  while (lines.length * size * 1.35 > room && size > 22);
   size += 2;
-  const lh = size * 1.4;
   ctx.fillStyle = C.ink;
-  lines.forEach((l, i) => ctx.fillText(l, px + 60, y + 140 + i * lh + size * 0.4));
-  ctx.fillStyle = C.green; ctx.font = `700 32px ${BODY}`;
-  ctx.fillText(ref, px + 60, Math.min(y + 140 + lines.length * lh + 40, y + 480));
-
-  // event details
-  y = 1500;
-  ctx.fillStyle = C.details; ctx.fillRect(px, y, pw, 230);
-  const col = (label, value, x, yy) => {
-    ctx.fillStyle = C.muted; ctx.font = `400 24px ${BODY}`; ctx.fillText(label, x, yy);
-    ctx.fillStyle = C.green; ctx.font = `700 32px ${BODY}`; ctx.fillText(value, x, yy + 44);
-  };
-  col("Date", "January 9, 2027", px + 60, y + 70);
-  col("Time", "9 AM–5 PM WAT", px + 540, y + 70);
-  ctx.fillStyle = C.muted; ctx.font = `400 24px ${BODY}`; ctx.fillText("Where", px + 60, y + 170);
-  ctx.fillStyle = C.green; ctx.font = `700 28px ${BODY}`;
-  ctx.fillText("Scripture Union House, Samonda, Ibadan", px + 160, y + 170, pw - 200);
-
-  // footer
-  ctx.fillStyle = C.paper; ctx.font = `700 34px ${BODY}`;
-  ctx.fillText("Register free →", 70, 1820);
-  ctx.fillStyle = C.gold; ctx.font = `600 30px ${BODY}`; ctx.fillText(SITE, 70, 1866);
-  ctx.textAlign = "right"; ctx.fillStyle = "#cfc8b6"; ctx.font = `400 24px ${BODY}`;
-  ctx.fillText("Bring your Bible.", W - 70, 1806); ctx.fillText("Bring your questions.", W - 70, 1840);
-  ctx.fillStyle = C.gold; ctx.font = `700 24px ${BODY}`; ctx.fillText("Come as you are.", W - 70, 1874);
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, y + size + i * size * 1.35));
+  ctx.fillStyle = C.red; ctx.font = `700 32px ${BODY}`;
+  ctx.fillText(v.reference.toUpperCase(), W / 2, Math.min(y + size + lines.length * size * 1.35 + 30, H - 60));
   ctx.textAlign = "left";
 }
 
 export default function ShareCard({ defaultName = "" }) {
   const [name, setName] = useState(defaultName.split(" ")[0] || "");
-  const [refText, setRefText] = useState("");
+  const [query, setQuery] = useState("");
   const [translation, setTranslation] = useState("kjv");
-  const [verse, setVerse] = useState({ text: "", reference: "" });
-  const [verseState, setVerseState] = useState("idle"); // idle | loading | ok | notfound | error
+  const [suggestions, setSuggestions] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const [picked, setPicked] = useState(""); // chosen reference
+  const [verse, setVerse] = useState(null); // { text, reference }
+  const [verseMsg, setVerseMsg] = useState("");
   const [photo, setPhoto] = useState(null);
+  const [photoUrl, setPhotoUrl] = useState("");
   const [preview, setPreview] = useState("");
-  const [showBooks, setShowBooks] = useState(false);
   const [busy, setBusy] = useState(false);
   const canvasRef = useRef(null);
 
-  // book-name suggestions while the user is still typing the book
-  const suggestions = useMemo(() => {
-    const q = refText.trim().toLowerCase();
-    if (!q || /\d+\s*:/.test(q) || /[a-z]\s+\d/.test(q)) return [];
-    return BOOKS.filter((b) => b.toLowerCase().startsWith(q) || b.toLowerCase().replace(/^\d /, "").startsWith(q)).slice(0, 6);
-  }, [refText]);
-
-  // fetch the verse once a full reference is typed
+  // Qwen suggestions as the person types
   useEffect(() => {
-    const m = refText.match(REF_RE);
-    if (!m) { setVerseState("idle"); setVerse({ text: "", reference: "" }); return; }
-    const [, book, ch, v1, v2] = m;
-    if (v2 && Number(v2) - Number(v1) > 4) { setVerseState("toolong"); return; }
+    const q = query.trim();
+    if (q.length < 3 || q === picked) { setSuggestions([]); setSearching(false); return; }
+    const local = q.match(REF_RE) ? [{ ref: q.replace(/\s+/g, " "), preview: "" }] : [];
     const ctl = new AbortController();
     const t = setTimeout(async () => {
-      setVerseState("loading");
+      setSearching(true);
       try {
-        const q = encodeURIComponent(`${book.trim()} ${ch}:${v1}${v2 ? "-" + v2 : ""}`);
-        const r = await fetch(`https://bible-api.com/${q}?translation=${translation}`, { signal: ctl.signal });
-        if (r.status === 404) { setVerseState("notfound"); return; }
-        if (!r.ok) throw new Error(String(r.status));
+        const r = await fetch("/api/verse-suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), signal: ctl.signal });
+        const d = await r.json();
+        const list = [...local, ...(d.suggestions || []).filter((s) => !local.some((l) => l.ref.toLowerCase() === s.ref.toLowerCase()))].slice(0, 5);
+        setSuggestions(list); setActive(list.length ? 0 : -1); setOpen(true);
+      } catch (e) { if (e.name !== "AbortError") { setSuggestions(local); setOpen(true); } }
+      finally { if (!ctl.signal.aborted) setSearching(false); }
+    }, 450);
+    return () => { clearTimeout(t); ctl.abort(); };
+  }, [query, picked]);
+
+  // exact verse text from bible-api.com
+  useEffect(() => {
+    if (!picked) return;
+    const ctl = new AbortController();
+    (async () => {
+      setVerseMsg("Loading verse…");
+      try {
+        const r = await fetch(`https://bible-api.com/${encodeURIComponent(picked)}?translation=${translation}`, { signal: ctl.signal });
+        if (!r.ok) { setVerse(null); setVerseMsg(r.status === 404 ? "We couldn’t find that verse. Try another." : "The Bible service is busy. Try again in a moment."); return; }
         const d = await r.json();
         const text = (d.verses || []).map((x) => x.text.trim()).join(" ").replace(/\s+/g, " ");
-        setVerse({ text, reference: `${d.reference} (${translation.toUpperCase()})` });
-        setVerseState("ok");
-      } catch (e) { if (e.name !== "AbortError") setVerseState("error"); }
-    }, 500);
-    return () => { clearTimeout(t); ctl.abort(); };
-  }, [refText, translation]);
+        setVerse({ text, reference: `${d.reference} · ${translation.toUpperCase()}` }); setVerseMsg("");
+      } catch (e) { if (e.name !== "AbortError") setVerseMsg("The Bible service is busy. Try again in a moment."); }
+    })();
+    return () => ctl.abort();
+  }, [picked, translation]);
 
-  // redraw the card whenever anything changes
+  // redraw the card
   useEffect(() => {
-    let cancelled = false;
+    let off = false;
     (async () => {
       const c = canvasRef.current; if (!c) return;
-      await draw(c, { name: name.trim(), verse: verseState === "ok" ? verse.text : "", reference: verse.reference, photo });
-      if (!cancelled) setPreview(c.toDataURL("image/jpeg", 0.8));
+      await draw(c, { name: name.trim(), verse, photo });
+      if (!off) setPreview(c.toDataURL("image/jpeg", 0.8));
     })();
-    return () => { cancelled = true; };
-  }, [name, verse, verseState, photo]);
+    return () => { off = true; };
+  }, [name, verse, photo]);
+
+  const choose = (s) => { setPicked(s.ref); setQuery(s.ref); setOpen(false); setSuggestions([]); };
+  const onKey = (e) => {
+    if (!open || !suggestions.length) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => (a + 1) % suggestions.length); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a - 1 + suggestions.length) % suggestions.length); }
+    else if (e.key === "Enter" && active >= 0) { e.preventDefault(); choose(suggestions[active]); }
+    else if (e.key === "Escape") setOpen(false);
+  };
 
   const onPhoto = async (e) => {
-    const f = e.target.files?.[0]; if (!f) return;
+    const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
     const url = URL.createObjectURL(f);
-    try { setPhoto(await loadImage(url)); } catch { /* not an image */ }
+    try { setPhoto(await loadImage(url)); if (photoUrl) URL.revokeObjectURL(photoUrl); setPhotoUrl(url); } catch { URL.revokeObjectURL(url); }
   };
+  const clearPhoto = () => { if (photoUrl) URL.revokeObjectURL(photoUrl); setPhoto(null); setPhotoUrl(""); };
 
   const blob = () => new Promise((res) => canvasRef.current.toBlob(res, "image/jpeg", 0.92));
   const download = async () => {
-    const b = await blob(); const a = document.createElement("a");
-    a.href = URL.createObjectURL(b); a.download = "obs-conference-27.jpg"; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(await blob()); a.download = "obs-conference-27.jpg"; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   const share = async () => {
     setBusy(true);
     try {
       const file = new File([await blob()], "obs-conference-27.jpg", { type: "image/jpeg" });
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], text: `I’ve registered for OBS Conference ’27! Register free: https://${SITE}` });
-      } else await download();
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+      else await download();
     } catch (e) { if (e?.name !== "AbortError") await download(); }
     finally { setBusy(false); }
   };
 
-  const hint = { loading: "Finding the verse…", notfound: "We couldn’t find that verse. Check the book, chapter and verse.", error: "Couldn’t reach the Bible service. Try again in a moment.", toolong: "Pick up to 5 verses so it fits on the card." }[verseState];
-
   return (
     <section className="share-card" aria-labelledby="share-heading">
       <h4 id="share-heading">Tell your friends you’re coming</h4>
-      <p className="share-intro">Make an “I have registered” card for your WhatsApp status or Instagram story.</p>
+      <p className="share-intro">Make a card for your WhatsApp status or Instagram story.</p>
 
       <div className="share-grid">
-        <div className="share-fields">
-          <label>
-            <span>Your name on the card</span>
-            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={28} />
-          </label>
+        <div className="share-preview">
+          {preview ? <img src={preview} alt="Preview of your card" /> : <div className="share-preview-empty" />}
+        </div>
 
-          <div className="share-verse">
-            <label htmlFor="share-ref"><span>Your verse</span></label>
-            <div className="share-ref-row">
-              <div className="share-ref-wrap">
-                <input id="share-ref" value={refText} placeholder="e.g. Psalm 119:105" autoComplete="off"
-                  role="combobox" aria-expanded={showBooks && suggestions.length > 0} aria-controls="share-books"
-                  onChange={(e) => { setRefText(e.target.value); setShowBooks(true); }}
-                  onBlur={() => setTimeout(() => setShowBooks(false), 150)} />
-                {showBooks && suggestions.length > 0 && (
-                  <ul id="share-books" role="listbox" className="share-books">
-                    {suggestions.map((b) => (
-                      <li key={b} role="option" aria-selected="false"
-                        onMouseDown={(e) => { e.preventDefault(); setRefText(b + " "); setShowBooks(false); document.getElementById("share-ref")?.focus(); }}>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <select value={translation} onChange={(e) => setTranslation(e.target.value)} aria-label="Bible translation">
-                {TRANSLATIONS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-              </select>
+        <div className="share-fields">
+          <div className="sc-field">
+            <label htmlFor="sc-name">Name</label>
+            <input id="sc-name" className="sc-input" value={name} onChange={(e) => setName(e.target.value)} maxLength={24} placeholder="Your first name" />
+          </div>
+
+          <div className="sc-field">
+            <label htmlFor="sc-verse">Bible verse</label>
+            <div className="sc-search">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input id="sc-verse" className="sc-input" value={query} autoComplete="off" spellCheck={false}
+                placeholder="Type words, a topic or a reference"
+                role="combobox" aria-expanded={open && suggestions.length > 0} aria-controls="sc-suggest" aria-autocomplete="list"
+                aria-activedescendant={open && active >= 0 ? `sc-opt-${active}` : undefined}
+                onChange={(e) => { setQuery(e.target.value); setPicked(""); }}
+                onFocus={() => suggestions.length && setOpen(true)}
+                onBlur={() => setTimeout(() => setOpen(false), 150)} onKeyDown={onKey} />
+              {searching && <span className="sc-spin" aria-hidden="true" />}
+              {open && suggestions.length > 0 && (
+                <ul id="sc-suggest" role="listbox" className="sc-suggest">
+                  {suggestions.map((s, i) => (
+                    <li key={s.ref} id={`sc-opt-${i}`} role="option" aria-selected={i === active} className={i === active ? "on" : ""}
+                      onMouseDown={(e) => { e.preventDefault(); choose(s); }} onMouseEnter={() => setActive(i)}>
+                      <strong>{s.ref}</strong>{s.preview && <span>{s.preview}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <p className="share-hint" aria-live="polite">
-              {verseState === "ok" ? <><em>“{verse.text}”</em> — {verse.reference}</> : hint || "Type a book, then chapter:verse."}
+            <div className="sc-pills" role="radiogroup" aria-label="Bible translation">
+              {TRANSLATIONS.map(([v, l]) => (
+                <button key={v} type="button" role="radio" aria-checked={translation === v} className={translation === v ? "on" : ""} onClick={() => setTranslation(v)}>{l}</button>
+              ))}
+            </div>
+            <p className="sc-help" aria-live="polite">
+              {verseMsg || (verse ? <>Added <strong>{verse.reference}</strong></> : searching ? "Finding verses…" : "e.g. “lamp unto my feet”, “peace”, or “John 3:16”")}
             </p>
           </div>
 
-          <label className="share-photo">
-            <span>Your photo (optional)</span>
-            <input type="file" accept="image/*" onChange={onPhoto} />
-          </label>
-          <p className="share-note">Your photo stays on your phone. It isn’t uploaded anywhere.</p>
+          <div className="sc-field">
+            <span className="sc-label">Photo</span>
+            {photoUrl ? (
+              <div className="sc-photo-chosen">
+                <img src={photoUrl} alt="" />
+                <span>Looking good.</span>
+                <label className="sc-link">Change<input type="file" accept="image/*" onChange={onPhoto} hidden /></label>
+                <button type="button" className="sc-link" onClick={clearPhoto}>Remove</button>
+              </div>
+            ) : (
+              <label className="sc-drop">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="14" rx="3" /><circle cx="12" cy="12" r="3.2" /><path d="M8 5l1.5-2h5L16 5" /></svg>
+                <span><strong>Add a photo</strong><small>Stays on your phone, never uploaded</small></span>
+                <input type="file" accept="image/*" onChange={onPhoto} hidden />
+              </label>
+            )}
+          </div>
 
           <div className="share-actions">
-            <button type="button" className="primary-action" onClick={share} disabled={busy || !preview}>Share to status</button>
-            <button type="button" className="share-download" onClick={download} disabled={!preview}>Download image</button>
+            <button type="button" className="sc-btn sc-primary" onClick={share} disabled={busy || !preview}>Share to status</button>
+            <button type="button" className="sc-btn sc-ghost" onClick={download} disabled={!preview}>Download</button>
           </div>
-        </div>
-
-        <div className="share-preview">
-          {preview ? <img src={preview} alt="Preview of your I have registered card" /> : <div className="share-preview-empty" />}
         </div>
       </div>
       <canvas ref={canvasRef} width={W} height={H} hidden />
