@@ -32,9 +32,9 @@ async function draw(canvas, { name, verse, photo }) {
   ctx.fillStyle = C.sand; ctx.fillRect(0, 0, W, H);
 
   // headline
-  ctx.font = `400 170px ${DISPLAY}`;
-  ctx.fillStyle = C.green; ctx.fillText("I HAVE", W / 2, 250);
-  ctx.fillStyle = C.red; ctx.fillText("REGISTERED.", W / 2, 410);
+  const fit = (t, max, w) => { let fs = max; ctx.font = `400 ${fs}px ${DISPLAY}`; while (ctx.measureText(t).width > w && fs > 40) { fs -= 4; ctx.font = `400 ${fs}px ${DISPLAY}`; } };
+  fit("I HAVE REGISTERED", 160, W - 140); ctx.fillStyle = C.green; ctx.fillText("I HAVE REGISTERED", W / 2, 230);
+  fit("FOR THE OBS CONFERENCE 2027", 120, W - 140); ctx.fillStyle = C.red; ctx.fillText("FOR THE OBS CONFERENCE 2027", W / 2, 385);
 
   // photo — the hero of the card
   const bx = 90, by = 470, bw = W - 180, bh = 960, r = 40;
@@ -190,7 +190,7 @@ export default function ShareCard({ defaultName = "" }) {
             <div className="sc-search">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input id="sc-verse" className="sc-input" value={query} autoComplete="off" spellCheck={false}
-                placeholder="Type words, a topic or a reference"
+                placeholder="Words, topic or reference"
                 role="combobox" aria-expanded={open && suggestions.length > 0} aria-controls="sc-suggest" aria-autocomplete="list"
                 aria-activedescendant={open && active >= 0 ? `sc-opt-${active}` : undefined}
                 onChange={(e) => { setQuery(e.target.value); setPicked(""); }}

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import ShareCard from "./ShareCard";
 import { Alert, ArrowUpRight, Bottle, Check, Jotter, Pen, Spinner, Undo } from "./icons";
 
@@ -31,6 +32,7 @@ export default function RegisterForm() {
   const formRef = useRef(null);
   const doneRef = useRef(null);
   const busy = useRef(false);
+  const router = useRouter();
 
   useEffect(() => {
     if (status === "success" || status === "already") doneRef.current?.focus();
@@ -64,7 +66,15 @@ export default function RegisterForm() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok) { setSeat(data.seat || ""); setStatus("success"); }
+      if (res.ok) {
+        // On phones the confirmation gets its own page.
+        if (matchMedia("(max-width: 700px)").matches) {
+          try { sessionStorage.setItem("obs-registered", JSON.stringify({ name: values.name, seat: data.seat || "" })); } catch {}
+          router.push("/registered");
+          return;
+        }
+        setSeat(data.seat || ""); setStatus("success");
+      }
       else if (data.error === "already_registered") { setMessage(data.message); setStatus("already"); }
       else { setMessage(data.message || "Something went wrong. Please try again."); setStatus("error"); }
     } catch {
@@ -109,23 +119,7 @@ export default function RegisterForm() {
   );
 
   if (status === "success" || status === "already") {
-    const ok = status === "success";
-    return (
-      <div className="registration-form success-state">
-        {ok ? <Check size={48} /> : <Alert size={48} />}
-        <h3 ref={doneRef} tabIndex={-1}>{ok ? "YOU’RE IN." : "YOU’RE ALREADY IN."}</h3>
-        {ok && seat && (
-          <div className="seat-card">
-            <span>Your seat number</span>
-            <strong>{seat}</strong>
-          </div>
-        )}
-        <p>{ok ? "Your place is saved. We’ve sent a confirmation with your seat number to your email. Please keep it for check-in." : message}</p>
-        <p className="eyebrow">JANUARY 9, 2027 · 9 AM–5 PM WAT<br />SCRIPTURE UNION HOUSE, SAMONDA, IBADAN</p>
-        {ok && <ShareCard defaultName={values.name} />}
-        <button className="primary-action" onClick={again}>Register someone else <Undo size={18} /></button>
-      </div>
-    );
+    return <SuccessPanel ok={status === "success"} seat={seat} message={message} name={values.name} headingRef={doneRef} onAgain={again} />;
   }
 
   return (
@@ -191,5 +185,26 @@ export default function RegisterForm() {
       </p>
       <p className="form-hint">Your details are only used to coordinate conference attendance.</p>
     </form>
+  );
+}
+
+export function SuccessPanel({ ok = true, seat, message, name, headingRef, onAgain, againHref }) {
+  return (
+    <div className="registration-form success-state">
+      {ok ? <Check size={48} /> : <Alert size={48} />}
+      <h3 ref={headingRef} tabIndex={-1}>{ok ? "YOU’RE IN." : "YOU’RE ALREADY IN."}</h3>
+      {ok && seat && (
+        <div className="seat-card">
+          <span>Your seat number</span>
+          <strong>{seat}</strong>
+        </div>
+      )}
+      <p>{ok ? "Your place is saved. We’ve sent a confirmation with your seat number to your email. Please keep it for check-in." : message}</p>
+      <p className="eyebrow">JANUARY 9, 2027 · 9 AM–5 PM WAT<br />SCRIPTURE UNION HOUSE, SAMONDA, IBADAN</p>
+      {ok && <ShareCard defaultName={name} />}
+      {againHref
+        ? <a className="primary-action" href={againHref}>Register someone else <Undo size={18} /></a>
+        : <button className="primary-action" onClick={onAgain}>Register someone else <Undo size={18} /></button>}
+    </div>
   );
 }

@@ -2627,8 +2627,27 @@ a.social-icon:focus-visible {
   .share-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .share-preview { max-width: 320px; width: 100%; margin: 0 auto; }
 }
-.share-grid { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 26px; }
+@media (width>1100px) { .share-grid { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 26px; } }
 .share-preview img { outline: 1px solid #1b623a22; }
 .sc-btn { white-space: nowrap; padding: 0 20px; }
 .sc-photo-chosen { flex-wrap: wrap; row-gap: 6px; }
 .sc-photo-chosen .sc-link { white-space: nowrap; }
+@media (width<=700px) {
+  .share-card h4 { font-size: 34px; }
+  .share-preview { max-width: 300px; }
+  .share-actions { flex-direction: column; }
+  .sc-btn { width: 100%; }
+}
+
+/* Phone confirmation page /registered (2026-12-06) */
+.registered-page { min-height: 100vh; background: var(--obs-dark); }
+.registered-top { display: flex; align-items: center; gap: 12px; padding: 16px 20px; color: var(--obs-cream); font: 700 15px Montserrat, sans-serif; }
+.registered-top img { height: 26px; width: auto; display: block; }
+.registered-main { padding: 0 12px 24px; }
+.registered-main .success-state { border-radius: 10px; }
+@media (700px < width <= 1100px) {
+  .share-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .share-preview { max-width: 300px; width: 100%; margin: 0 auto; }
+}
+.sc-drop, .sc-drop *, .sc-photo-chosen, .sc-photo-chosen * { text-transform: none; letter-spacing: normal; }
+@media (width<=700px) { .sc-primary { flex: none; } }
