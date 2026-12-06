@@ -1,7 +1,7 @@
 import "./globals.css";
 
 const DESCRIPTION = "Enter the Word. Find your place. OBS Conference ’27 — January 9, 2027, Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria. Registration is free.";
-const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "I have registered for the OBS Conference 2027 — register free" };
+const OG_IMAGE = { url: "/og-hero.jpg", width: 1200, height: 630, alt: "The Word is worth gathering around — OBS Conference ’27" };
 
 export const metadata = {
   metadataBase: new URL("https://conference.biblestudywithobs.com"),
