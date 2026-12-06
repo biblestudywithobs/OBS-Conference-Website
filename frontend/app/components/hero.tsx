@@ -9,7 +9,7 @@ const details = [
 
 export default function Hero() {
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-16 pt-10">
+    <section className="mx-auto max-w-6xl px-6 pb-6 pt-10 md:pb-16">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <h1 className="font-display text-6xl uppercase leading-[0.95] text-green md:text-8xl">
           The Word is worth
@@ -18,9 +18,7 @@ export default function Hero() {
         <div className="md:pt-4 md:text-right">
           <p className="font-display text-3xl uppercase text-green">OBS Conference ’27</p>
           <p className="mt-2 text-sm leading-relaxed text-green/80">
-            Bring your Bible.
-            <br />
-            Bring your questions.
+            <span className="whitespace-nowrap">Bring your Bible. Bring your questions.</span>
             <br />
             Come as you are.
           </p>

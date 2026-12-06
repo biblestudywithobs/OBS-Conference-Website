@@ -1,21 +1,20 @@
-import { FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import { FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa";
 
-// TODO: replace each "#" with the real link once the team has them
 const socials = [
   {
     label: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/openbibleschool",
     icon: <FaInstagram />,
   },
   {
-    label: "YouTube",
-    href: "#",
-    icon: <FaYoutube />,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/bible-study-with-obs/",
+    icon: <FaLinkedin />,
   },
   {
-    label: "WhatsApp",
-    href: "#",
-    icon: <FaWhatsapp />,
+    label: "TikTok",
+    href: "https://www.tiktok.com/@openbibleschool",
+    icon: <FaTiktok />,
   },
 ];
 
@@ -24,7 +23,7 @@ export default function Footer() {
     <footer className="bg-forest px-6 pt-14 text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
-          <p className="font-display text-5xl text-gold">OBS</p>
+          <img src="/images/obs-logo-footer.png" alt="OBS — Open Bible School" className="h-12 w-auto" />
           <p className="mt-2 text-sm">A gathering by Open Bible School.</p>
           <p className="mt-2 max-w-xs text-xs text-cream/70">
             Opening the Scriptures. Growing in understanding. Making room for one another.
@@ -54,7 +53,10 @@ export default function Footer() {
               <li key={label}>
                 <a
                   href={href}
-                  className="flex flex-col items-center gap-2 text-cream/80 transition-colors duration-300 hover:text-gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open Bible School on ${label}`}
+                  className="flex flex-col items-start gap-2 text-cream/80 transition-colors duration-300 hover:text-gold"
                 >
                   {icon}
                   <span className="text-xs">{label}</span>
@@ -62,8 +64,6 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-
-          <p className="mt-4 text-xs text-cream/60">Official contact links coming soon.</p>
         </div>
       </div>
 

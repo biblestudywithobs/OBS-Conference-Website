@@ -146,9 +146,6 @@ export default function Experience() {
               <span className="text-xs opacity-60">0{i + 1}</span>
               <h4 className="mt-3 text-sm font-semibold">{m.title}</h4>
               <p className="mt-2 text-xs opacity-70">{m.text}</p>
-              <span className="mt-3 inline-block text-xs">
-                {i === active ? "Selected activity ↗" : "Explore this moment ↗"}
-              </span>
             </button>
           ))}
         </div>
