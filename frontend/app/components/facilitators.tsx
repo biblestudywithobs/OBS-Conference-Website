@@ -15,7 +15,7 @@ export default function Facilitators() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:mt-10 sm:grid-cols-3 sm:gap-6">
           {facilitators.map((f) => (
             <div key={f.id}>
               <div className="aspect-[3/4] overflow-hidden bg-forest">
@@ -26,7 +26,7 @@ export default function Facilitators() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <p className="mt-4 font-display text-2xl uppercase text-green">To be announced</p>
+              <p className="mt-2 font-display text-2xl uppercase text-green sm:mt-4">To be announced</p>
             </div>
           ))}
         </div>
