@@ -2549,7 +2549,7 @@ a.social-icon:focus-visible {
     padding-top: 32px;
   }
   .profile-grid {
-    gap: 25px;
+    gap: 30px;
   }
   .profile-grid .profile {
     min-height: 0;
