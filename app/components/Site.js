@@ -244,32 +244,26 @@ function SocialIcons() {
 }
 
 // Reduced motion: device setting, overridable from the footer toggle (remembered in this browser).
+// Motion follows the device's "reduce motion" setting (or ?motion=reduced for testing).
 function useMotion() {
   const [system, setSystem] = useState(false);
-  const [choice, setChoice] = useState(null);
+  const [forced, setForced] = useState(false);
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     setSystem(mq.matches);
-    try {
-      if (new URLSearchParams(location.search).get("motion") === "reduced") setChoice(true);
-      else { const s = localStorage.getItem("obs-b-motion"); if (s !== null) setChoice(s === "reduced"); }
-    } catch {}
+    try { setForced(new URLSearchParams(location.search).get("motion") === "reduced"); } catch {}
+    try { localStorage.removeItem("obs-b-motion"); } catch {} // drop the old footer toggle's saved choice
     const on = () => setSystem(mq.matches);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
-  const reduced = choice ?? system;
+  const reduced = forced || system;
   useEffect(() => { document.documentElement.dataset.motion = reduced ? "reduced" : "full"; }, [reduced]);
-  const toggle = () => setChoice((c) => {
-    const next = !(c ?? system);
-    try { localStorage.setItem("obs-b-motion", next ? "reduced" : "full"); } catch {}
-    return next;
-  });
-  return [reduced, toggle];
+  return reduced;
 }
 
 export default function Site() {
-  const [reduced, toggleMotion] = useMotion();
+  const reduced = useMotion();
   const desktop = useDesktop();
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef(null);
@@ -403,7 +397,6 @@ export default function Site() {
             <span>© 2027 Open Bible School</span>
             <span>ENTER THE WORD. FIND YOUR PLACE.</span>
             <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}>Back to top ↑</button>
-            <button aria-pressed={reduced} onClick={toggleMotion}>Reduce motion: {reduced ? "on" : "off"}</button>
           </div>
         </footer>
       </main>
