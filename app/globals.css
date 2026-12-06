@@ -2542,3 +2542,19 @@ a.social-icon:focus-visible {
 .cursor-dark.cursor-hover .cursor-ring i{border-color:var(--obs-gold)}
 .cursor-text .cursor-dot i,.cursor-text .cursor-ring i{opacity:0}
 .has-cursor body,.has-cursor a,.has-cursor button,.has-cursor label,.has-cursor select,.has-cursor [tabindex="0"]{cursor:none}
+
+/* Mobile: trim extra white space (2026-12-06) */
+@media (width<=700px) {
+  .b-invitation {
+    padding-top: 32px;
+  }
+  .profile-grid {
+    gap: 20px;
+  }
+  .profile-grid .profile {
+    min-height: 0;
+  }
+  .profile-grid .profile h3 {
+    margin-top: 10px;
+  }
+}
