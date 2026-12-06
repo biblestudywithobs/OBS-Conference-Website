@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Alert, ArrowUpRight, Bottle, Check, Jotter, Pen, Shirt, Spinner, Undo } from "./icons";
+import { Alert, ArrowUpRight, Bottle, Check, Jotter, Pen, Spinner, Undo } from "./icons";
 
-const ORDER = ["name", "email", "phone", "city", "firstTime", "accommodation", "merch", "size"];
-const MERCH = ["Branded water bottle", "OBS T-shirt", "Branded jotter", "Pen"];
-const MERCH_ICONS = [Bottle, Shirt, Jotter, Pen];
-const SIZES = ["S", "M", "L", "XL", "XXL"];
-const EMPTY = { name: "", email: "", phone: "", city: "", organisation: "", firstTime: "", accommodation: "", merch: "", size: "", website: "" };
+const ORDER = ["name", "email", "phone", "city", "firstTime", "accommodation", "merch"];
+const MERCH = ["Branded water bottle", "Branded jotter", "Pen"];
+const MERCH_ICONS = [Bottle, Jotter, Pen];
+const EMPTY = { name: "", email: "", phone: "", city: "", organisation: "", firstTime: "", accommodation: "", merch: "", website: "" };
 
 function validate(v) {
   const e = {};
@@ -19,7 +18,6 @@ function validate(v) {
   if (!["Yes", "No"].includes(v.firstTime)) e.firstTime = "Choose Yes or No.";
   if (!["Yes", "No"].includes(v.accommodation)) e.accommodation = "Choose Yes or No.";
   if (!MERCH.includes(v.merch)) e.merch = "Choose one merchandise preference.";
-  if (v.merch === "OBS T-shirt" && !SIZES.includes(v.size)) e.size = "Choose a T-shirt size.";
   return e;
 }
 
@@ -38,9 +36,8 @@ export default function RegisterForm() {
   }, [status]);
 
   function set(field, value) {
-    const clearSize = field === "merch" && value !== "OBS T-shirt";
-    setValues((v) => ({ ...v, [field]: value, ...(clearSize ? { size: "" } : {}) }));
-    setErrors((e) => ({ ...e, [field]: undefined, ...(clearSize ? { size: undefined } : {}) }));
+    setValues((v) => ({ ...v, [field]: value }));
+    setErrors((e) => ({ ...e, [field]: undefined }));
     if (status === "error") setStatus("idle");
   }
 
@@ -61,7 +58,7 @@ export default function RegisterForm() {
         body: JSON.stringify({
           name: values.name, email: values.email, phone: values.phone, city: values.city,
           org: values.organisation, first: values.firstTime, accom: values.accommodation,
-          merch: values.merch === "OBS T-shirt" ? `OBS T-shirt (${values.size})` : values.merch,
+          merch: values.merch,
           website: values.website,
         }),
       });
@@ -167,22 +164,6 @@ export default function RegisterForm() {
             })}
           </div>
           {err("merch")}
-          {values.merch === "OBS T-shirt" && (
-            <fieldset className="size-group">
-              <legend>T-shirt size</legend>
-              <div className="size-options">
-                {SIZES.map((s) => (
-                  <label key={s} className={values.size === s ? "checked" : ""}>
-                    <input type="radio" className="sr-only" name="size" value={s} checked={values.size === s}
-                      onChange={() => set("size", s)} required aria-invalid={!!errors.size}
-                      aria-describedby={errors.size ? "error-size" : undefined} />
-                    {s}
-                  </label>
-                ))}
-              </div>
-              {err("size")}
-            </fieldset>
-          )}
           <p className="form-hint">Preference only. Pricing and availability to be confirmed.</p>
         </fieldset>
         {/* Hidden from people; bots that fill it are ignored by the server */}

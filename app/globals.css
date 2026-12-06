@@ -234,7 +234,7 @@
   font-weight: 600;
 }
 .merch-options {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 0 0 18px;
   display: grid;
@@ -1376,7 +1376,7 @@ html[data-motion="reduced"] .room-camera {
     padding: 28px;
   }
   .merch-options {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .portrait-crop {
     height: 330px;

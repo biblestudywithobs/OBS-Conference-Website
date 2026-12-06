@@ -95,7 +95,7 @@ The form posts JSON to `/api/register` (`app/api/register/route.js`, storage in 
 
 ```json
 { "name": "", "email": "", "phone": "", "city": "", "otherCity": "",
-  "org": "", "first": "Yes|No", "accom": "Yes|No", "merch": "OBS T-shirt" }
+  "org": "", "first": "Yes|No", "accom": "Yes|No", "merch": "Pen" }
 ```
 
 - **Seat numbers:** every registration gets the next seat number (`OBS27-0001`, `OBS27-0002`, …). It is shown

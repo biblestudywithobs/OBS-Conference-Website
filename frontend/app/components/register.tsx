@@ -8,12 +8,11 @@ const cities = [
 
 import { useState, type ReactNode } from "react";
 
-const merch = ["Branded bottle", "OBS T-shirt", "Branded jotter", "Pen"];
+const merch = ["Branded bottle", "Branded jotter", "Pen"];
 
 // Merch line icons (same as obsconference.netlify.app: 24px grid, 1.7 stroke)
 const merchIcons: Record<string, ReactNode> = {
   "Branded bottle": <path d="M12 2c0 6-8 9-8 14a8 8 0 0 0 16 0c0-5-8-8-8-14Z" />,
-  "OBS T-shirt": <path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z" />,
   "Branded jotter": (
     <>
       <rect x="5" y="3" width="15" height="18" rx="2" />
@@ -189,7 +188,7 @@ export default function Register() {
                 <legend className="text-[11px] font-semibold uppercase tracking-widest text-green">
                   Choose one merchandise preference
                 </legend>
-                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="mt-2 grid grid-cols-3 gap-2">
                   {merch.map((item) => (
                     <label
                       key={item}
