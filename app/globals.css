@@ -2566,8 +2566,8 @@ a.social-icon:focus-visible {
 .overview-video video {
   display: block;
   width: 100%;
-  max-width: 420px;
-  aspect-ratio: 9 / 16;
+  max-width: 1040px;
+  aspect-ratio: 16 / 9;
   background: #000;
   border-radius: 6px;
   object-fit: cover;
