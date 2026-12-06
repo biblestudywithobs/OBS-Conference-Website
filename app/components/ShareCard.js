@@ -78,6 +78,7 @@ export default function ShareCard({ defaultName = "" }) {
   const [translation, setTranslation] = useState("kjv");
   const [suggestions, setSuggestions] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [aiDown, setAiDown] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [picked, setPicked] = useState(""); // chosen reference
@@ -101,6 +102,7 @@ export default function ShareCard({ defaultName = "" }) {
         const r = await fetch("/api/verse-suggest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }), signal: ctl.signal });
         const d = await r.json();
         const list = [...local, ...(d.suggestions || []).filter((s) => !local.some((l) => l.ref.toLowerCase() === s.ref.toLowerCase()))].slice(0, 5);
+        setAiDown(!!d.error && !local.length);
         setSuggestions(list); setActive(list.length ? 0 : -1); setOpen(true);
       } catch (e) { if (e.name !== "AbortError") { setSuggestions(local); setOpen(true); } }
       finally { if (!ctl.signal.aborted) setSearching(false); }
@@ -212,7 +214,7 @@ export default function ShareCard({ defaultName = "" }) {
               ))}
             </div>
             <p className="sc-help" aria-live="polite">
-              {verseMsg || (verse ? <>Added <strong>{verse.reference}</strong></> : searching ? "Finding verses…" : "e.g. “lamp unto my feet”, “peace”, or “John 3:16”")}
+              {verseMsg || (verse ? <>Added <strong>{verse.reference}</strong></> : searching ? "Finding verses…" : aiDown ? "Search is resting right now. Type a reference like “John 3:16”." : "e.g. “lamp unto my feet”, “peace”, or “John 3:16”")}
             </p>
           </div>
 
