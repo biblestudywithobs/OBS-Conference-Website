@@ -391,7 +391,7 @@ export default function Site() {
           </div>
           <div>
             <p className="eyebrow">STAY IN THE CONVERSATION</p>
-            <p><a href="mailto:conference@biblestudywithobs.com">conference@biblestudywithobs.com</a><br />Samuel · <a href="tel:+2347018035589">0701 803 5589</a><br />Peace · <a href="tel:+2348120852841">0812 085 2841</a><br />Ife · <a href="tel:+2347040725483">0704 072 5483</a><br />Dara · <a href="tel:+2348111564010">0811 156 4010</a></p>
+            <p><a href="mailto:conference@biblestudywithobs.com">conference@biblestudywithobs.com</a><br />Samuel · <a href="https://wa.me/2347018035589" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347018035589">0701 803 5589</a><br />Peace · <a href="https://wa.me/2348120852841" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348120852841">0812 085 2841</a><br />Ife · <a href="https://wa.me/2347040725483" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347040725483">0704 072 5483</a><br />Dara · <a href="https://wa.me/2348111564010" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348111564010">0811 156 4010</a></p>
             <SocialIcons />
           </div>
           <div className="footer-bottom">

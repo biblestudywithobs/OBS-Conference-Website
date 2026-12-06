@@ -49,13 +49,13 @@ export default function Footer() {
           <p className="mt-3 text-sm text-cream/80">
             <a href="mailto:conference@biblestudywithobs.com" className="underline underline-offset-2 hover:text-gold">conference@biblestudywithobs.com</a>
             <br />
-            Samuel · <a href="tel:+2347018035589" className="underline underline-offset-2 hover:text-gold">0701 803 5589</a>
+            Samuel · <a href="https://wa.me/2347018035589" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347018035589" className="underline underline-offset-2 hover:text-gold">0701 803 5589</a>
             <br />
-            Peace · <a href="tel:+2348120852841" className="underline underline-offset-2 hover:text-gold">0812 085 2841</a>
+            Peace · <a href="https://wa.me/2348120852841" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348120852841" className="underline underline-offset-2 hover:text-gold">0812 085 2841</a>
             <br />
-            Ife · <a href="tel:+2347040725483" className="underline underline-offset-2 hover:text-gold">0704 072 5483</a>
+            Ife · <a href="https://wa.me/2347040725483" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347040725483" className="underline underline-offset-2 hover:text-gold">0704 072 5483</a>
             <br />
-            Dara · <a href="tel:+2348111564010" className="underline underline-offset-2 hover:text-gold">0811 156 4010</a>
+            Dara · <a href="https://wa.me/2348111564010" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348111564010" className="underline underline-offset-2 hover:text-gold">0811 156 4010</a>
           </p>
 
           <ul className="mt-5 flex gap-6">
