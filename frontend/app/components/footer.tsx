@@ -37,8 +37,8 @@ export default function Footer() {
           <ul className="mt-3 space-y-1 text-sm text-cream/80">
             <li>January 9, 2027</li>
             <li>9 AM–5 PM WAT</li>
-            <li>Ibadan, Nigeria</li>
-            <li className="text-xs text-cream/60">Venue announcement coming soon.</li>
+            <li>Scripture Union House, Samonda,</li>
+            <li>Ibadan, Oyo State, Nigeria</li>
           </ul>
         </div>
 

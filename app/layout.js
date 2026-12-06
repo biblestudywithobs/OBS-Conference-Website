@@ -2,7 +2,7 @@ import "./globals.css";
 
 export const metadata = {
   title: "OBS Conference ’27",
-  description: "Enter the Word. Find your place. OBS Conference ’27 — January 9, 2027, Ibadan, Nigeria. Registration is free.",
+  description: "Enter the Word. Find your place. OBS Conference ’27 — January 9, 2027, Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria. Registration is free.",
 };
 
 export const viewport = { themeColor: "#071B12" };

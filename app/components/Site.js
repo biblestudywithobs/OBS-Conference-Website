@@ -101,7 +101,7 @@ function PrimaryAction({ children, href = "#register" }) {
 function Facts() {
   return (
     <dl className="b-facts">
-      {[["WHEN", "January 9, 2027"], ["TIME", "9 AM–5 PM WAT"], ["WHERE", "Ibadan, Nigeria"], ["YOUR INVITATION", "Registration is FREE"]].map(([k, v]) => (
+      {[["WHEN", "January 9, 2027"], ["TIME", "9 AM–5 PM WAT"], ["WHERE", "Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria"], ["YOUR INVITATION", "Registration is FREE"]].map(([k, v]) => (
         <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
       ))}
     </dl>
@@ -368,10 +368,9 @@ export default function Site() {
             <p>{COPY.registration}</p>
             <ul className="visit-details">
               <li><Calendar />January 9, 2027 · 9 AM–5 PM WAT</li>
-              <li><Pin />Ibadan, Nigeria</li>
+              <li><Pin />Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria</li>
               <li><Ticket />Registration is FREE</li>
             </ul>
-            <p className="small-note">Exact venue and arrival details to be confirmed.</p>
           </div>
           <RegisterForm />
         </section>
@@ -384,8 +383,7 @@ export default function Site() {
           </div>
           <div>
             <p className="eyebrow">MAKE A DAY OF IT</p>
-            <p>January 9, 2027<br />9 AM–5 PM WAT<br />Ibadan, Nigeria</p>
-            <p className="small-note">Venue announcement coming soon.</p>
+            <p>January 9, 2027<br />9 AM–5 PM WAT<br />Scripture Union House, Samonda,<br />Ibadan, Oyo State, Nigeria</p>
           </div>
           <div>
             <p className="eyebrow">STAY IN THE CONVERSATION</p>

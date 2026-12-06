@@ -3,7 +3,7 @@
 The website for **OBS Conference ’27**, a one-day gathering by Open Bible School.
 
 > Bring your Bible. Bring your questions. Come as you are.
-> **January 9, 2027 · 9 AM–5 PM WAT · Ibadan, Nigeria · Registration is free**
+> **January 9, 2027 · 9 AM–5 PM WAT · Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria · Registration is free**
 
 A single landing page: hero, conference overview (our story and vision), what to
 expect, facilitators, registration form and footer.
@@ -179,7 +179,7 @@ root app and the folder is removed.
 - [ ] Set the Supabase and Resend keys in the hosting settings
 - [ ] Add the "What to expect" overview photo (`public/images/expect.jpg`)
 - [ ] Facilitator names and photos
-- [ ] Venue and arrival details
+- [x] Venue: Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria
 - [ ] Contact email and real social links (Instagram, YouTube, WhatsApp)
 - [ ] Decide on hosting (e.g. Vercel) and a domain
 - [ ] Retire the `frontend/` version

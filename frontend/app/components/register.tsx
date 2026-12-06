@@ -142,10 +142,9 @@ export default function Register() {
           </p>
           <ul className="mt-8 space-y-3 border-t border-cream/20 pt-6 text-sm">
             <li>January 9, 2027 · 9 AM–5 PM WAT</li>
-            <li>Ibadan, Nigeria</li>
+            <li>Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria</li>
             <li>Registration is FREE</li>
           </ul>
-          <p className="mt-6 text-xs text-cream/70">Exact venue and arrival details to be confirmed.</p>
         </div>
 
         <div className="rounded-sm bg-cream p-6 shadow-xl md:p-8">

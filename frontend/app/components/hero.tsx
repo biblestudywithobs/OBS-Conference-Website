@@ -3,7 +3,7 @@ import Image from "next/image";
 const details = [
   { label: "When", value: "January 9, 2027" },
   { label: "Time", value: "9 AM–5 PM WAT" },
-  { label: "Where", value: "Ibadan, Nigeria" },
+  { label: "Where", value: "Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria" },
   { label: "Your invitation", value: "Registration is FREE" },
 ];
 
