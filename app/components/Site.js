@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import RegisterForm from "./RegisterForm";
 import Cursor from "./Cursor";
@@ -59,26 +59,6 @@ const ACTIVITIES = [
 ];
 const POINTS = [[32, 52], [16, 33], [60, 30], [86, 34]];
 
-const STORY = [
-  "OBS Conference is an annual gathering organised by Open Bible School (OBS), born out of a deep hunger for God's Word and a desire to know, understand, and rightly interpret the Scriptures.",
-  "The story of OBS dates back to 2020, when what started as a small gathering of a few friends in a living room gradually became something much more. We would come together, sometimes from morning until night, to study God's Word, exploring deep biblical and theological concepts such as Christology, Pneumatology, Soteriology, and Hermeneutics. It was a community of friends united by one thing: an insatiable desire to know God through His Word.",
-  "Over the years, that hunger continued to grow. In 2026, we felt a burden to make this experience open to more people, extending beyond our immediate circle of friends and creating a space where anyone with a genuine desire to study and understand the Bible could participate. This conviction gave birth to Open Bible School (OBS).",
-  "OBS Conference is an extension of that original vision: bringing people together to study the Bible, ask questions, engage in meaningful conversations, and grow in their understanding of God's Word.",
-  "We envision an environment where biblical learning goes beyond surface-level knowledge, encouraging participants to think deeply, engage with Scripture, challenge their understanding, and develop a lifelong commitment to studying the Word.",
-  "The conference is open to everyone who desires to know God more deeply, grow in their understanding of Scripture, and become more intentional about living out His Word.",
-  "Our desire is simple: that everyone who attends leaves with a deeper understanding of the Scriptures, a greater love for God, and a renewed commitment to being a student of His Word.",
-];
-// Each word gets a delay so the text "writes" itself in over WRITE_MS.
-const WRITE_MS = 10000;
-const TOTAL = STORY.reduce((n, p) => n + p.length + 1, 0);
-const WORDS = (() => {
-  let at = 0;
-  return STORY.map((p) => p.split(" ").map((word) => {
-    const delay = (at / TOTAL) * WRITE_MS, duration = ((word.length + 1) / TOTAL) * WRITE_MS;
-    at += word.length + 1;
-    return { word, delay, duration };
-  }));
-})();
 
 const SECTIONS = [
   ["top", "The Word Is Worth Gathering Around"],
@@ -112,66 +92,17 @@ function Facts() {
   );
 }
 
-function Overview({ reduced }) {
-  const ref = useRef(null);
-  const [state, setState] = useState("waiting"); // waiting | writing | complete
-
-  useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const check = () => { if (mq.matches || reduced) setState("complete"); };
-    check();
-    mq.addEventListener("change", check);
-    return () => mq.removeEventListener("change", check);
-  }, [reduced]);
-
-  useEffect(() => {
-    if (state !== "waiting" || !ref.current) return;
-    if (!("IntersectionObserver" in window)) { setState("complete"); return; }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { setState((s) => (s === "waiting" ? "writing" : s)); io.disconnect(); }
-    }, { threshold: 0, rootMargin: "0px 0px -18% 0px" });
-    io.observe(ref.current.querySelector(".overview-book"));
-    return () => io.disconnect();
-  }, [state]);
-
-  useEffect(() => {
-    if (state !== "writing") return;
-    const t = setTimeout(() => setState("complete"), WRITE_MS);
-    return () => clearTimeout(t);
-  }, [state]);
-
+function Overview() {
   return (
-    <section ref={ref} className="b-overview section-pad" id="threshold" aria-labelledby="threshold-heading" data-writing-state={state}>
+    <section className="b-overview section-pad" id="threshold" aria-labelledby="threshold-heading">
       <div className="overview-heading">
         <h2 id="threshold-heading">CONFERENCE OVERVIEW</h2>
-        <button className="overview-reveal" type="button" aria-controls="overview-story" onClick={() => setState("complete")} aria-disabled={state === "complete"}>
-          {state === "complete" ? "Full story visible" : "Show Full Story"} <span aria-hidden="true">↗</span>
-        </button>
       </div>
-      <div className="overview-book" id="overview-story">
-        {[[0, 1, 2], [3, 4, 5, 6]].map((paras, page) => (
-          <article key={page} className={`overview-page overview-page-${page + 1}`} aria-label={`Conference overview, page ${page + 1} of 2`}>
-            <div className="overview-running-head" aria-hidden="true">
-              <span>OPEN BIBLE SCHOOL</span><span>{page === 0 ? "OUR STORY" : "OUR VISION"}</span>
-            </div>
-            <div className="overview-prose">
-              {paras.map((p) => (
-                <p key={p}>
-                  <span className="overview-accessible">{STORY[p]}</span>
-                  <span aria-hidden="true">
-                    {WORDS[p].map(({ word, delay, duration }, i) => (
-                      <Fragment key={i}>
-                        <span className="overview-word" style={{ "--ink-delay": `${delay}ms`, "--ink-duration": `${duration}ms` }}>{word}</span>
-                        {i < WORDS[p].length - 1 ? " " : ""}
-                      </Fragment>
-                    ))}
-                  </span>
-                </p>
-              ))}
-            </div>
-            <div className="overview-folio" aria-hidden="true"><span>OBS CONFERENCE ’27</span><span>0{page + 1}</span></div>
-          </article>
-        ))}
+      <div className="overview-video">
+        <video controls playsInline preload="metadata" poster="/assets/conference-overview-poster.jpg">
+          <source src="/assets/conference-overview.mp4" type="video/mp4" />
+          Your browser can’t play this video.
+        </video>
       </div>
     </section>
   );
@@ -339,7 +270,7 @@ export default function Site() {
           </div>
         </section>
 
-        <Overview reduced={reduced} />
+        <Overview />
         <Gathering />
 
         <section className="b-seat section-pad" id="seat" aria-labelledby="seat-heading">

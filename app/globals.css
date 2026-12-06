@@ -2560,3 +2560,15 @@ a.social-icon:focus-visible {
     margin-top: 10px;
   }
 }
+
+/* Conference overview video (2026-12-06) */
+.overview-video { display: flex; justify-content: center; }
+.overview-video video {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 9 / 16;
+  background: #000;
+  border-radius: 6px;
+  object-fit: cover;
+}
