@@ -218,7 +218,6 @@ function Gathering() {
               <div><span>0{i + 1}</span><Icon size={22} /></div>
               <h3>{a.title}</h3>
               <p>{a.description}</p>
-              <span className="activity-discover">{sel === i ? "Selected activity" : "Explore this moment"}<ArrowUpRight size={16} /></span>
             </button>
           );
         })}
