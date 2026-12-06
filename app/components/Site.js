@@ -387,7 +387,7 @@ export default function Site() {
           </div>
           <div>
             <p className="eyebrow">STAY IN THE CONVERSATION</p>
-            <p>Contact email · to be announced</p>
+            <p><a href="mailto:conference@biblestudywithobs.com">conference@biblestudywithobs.com</a><br />Samuel · <a href="tel:+2347018035589">0701 803 5589</a></p>
             <SocialIcons />
             <p className="small-note">Official contact links coming soon.</p>
           </div>

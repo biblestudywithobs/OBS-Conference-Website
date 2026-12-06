@@ -180,7 +180,8 @@ root app and the folder is removed.
 - [ ] Add the "What to expect" overview photo (`public/images/expect.jpg`)
 - [ ] Facilitator names and photos
 - [x] Venue: Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria
-- [ ] Contact email and real social links (Instagram, YouTube, WhatsApp)
+- [x] Contact: conference@biblestudywithobs.com · Samuel 0701 803 5589
+- [ ] Real social links on the live site (Instagram, YouTube, WhatsApp)
 - [ ] Decide on hosting (e.g. Vercel) and a domain
 - [ ] Retire the `frontend/` version
 

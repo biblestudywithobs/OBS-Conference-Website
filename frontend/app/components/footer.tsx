@@ -46,7 +46,11 @@ export default function Footer() {
           <h4 className="text-[11px] font-semibold uppercase tracking-widest text-gold">
             Stay in the conversation
           </h4>
-          <p className="mt-3 text-sm text-cream/80">Contact email · to be announced</p>
+          <p className="mt-3 text-sm text-cream/80">
+            <a href="mailto:conference@biblestudywithobs.com" className="underline underline-offset-2 hover:text-gold">conference@biblestudywithobs.com</a>
+            <br />
+            Samuel · <a href="tel:+2347018035589" className="underline underline-offset-2 hover:text-gold">0701 803 5589</a>
+          </p>
 
           <ul className="mt-5 flex gap-6">
             {socials.map(({ label, href, icon }) => (

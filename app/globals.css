@@ -394,6 +394,8 @@
   font-size: 13px;
   line-height: 1.9;
 }
+.site-footer p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.site-footer p a:hover { color: var(--obs-gold); }
 .site-footer .eyebrow {
   color: var(--obs-gold);
   margin-bottom: 18px;
