@@ -71,3 +71,18 @@ export async function registrationsAfter(after = 0) {
   total = Number((res.headers.get("content-range") || "").split("/")[1]) || 0;
   return { total, rows };
 }
+
+/** One request to the registrations table. Throws an Error carrying Supabase's code, e.g. 42703 for a missing column. */
+export async function table(query, { method = "GET", body, count = false } = {}) {
+  const prefer = [method !== "GET" && "return=representation", count && "count=exact"].filter(Boolean).join(",");
+  const res = await fetch(`${SB_URL}/rest/v1/conference_registrations?${query}`, {
+    method, headers: headers(prefer ? { Prefer: prefer } : {}), body: body && JSON.stringify(body),
+    cache: "no-store", signal: AbortSignal.timeout(8000),
+  });
+  const data = await res.json().catch(() => null);
+  if (!res.ok) throw Object.assign(new Error(`Supabase ${res.status}: ${data?.message || "error"}`), { code: data?.code });
+  return count ? { rows: data, total: Number((res.headers.get("content-range") || "").split("/")[1]) || 0 } : data;
+}
+
+/** The check-in and ticket columns come from supabase/checkin_and_tickets.sql. */
+export const missingColumn = (err) => err?.code === "42703" || err?.code === "PGRST204";

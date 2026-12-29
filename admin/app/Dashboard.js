@@ -165,6 +165,10 @@ export default function Dashboard() {
           <p className="kicker">Saturday 9 January 2027 · Ibadan</p>
           <h1>Registrations</h1>
           <p className="greeting">Merry Christmas to the OBS team. Here’s who’s coming.</p>
+          <div className="intro-links">
+            <a className="btn" href="/scan">Scan tickets</a>
+            <a className="btn ghost" href="/tickets">Ticket emails</a>
+          </div>
         </section>
 
         <section className="hero card">
