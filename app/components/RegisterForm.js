@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Alert, ArrowUpRight, Bottle, Check, Jotter, Pen, Shirt, Spinner, Undo } from "./icons";
+import { useRouter } from "next/navigation";
+import ShareCard from "./ShareCard";
+import { Alert, ArrowUpRight, Bottle, Check, Jotter, Pen, Spinner, Undo } from "./icons";
 
-const ORDER = ["name", "email", "phone", "city", "firstTime", "accommodation", "merch", "size"];
-const MERCH = ["Branded water bottle", "OBS T-shirt", "Branded jotter", "Pen"];
-const MERCH_ICONS = [Bottle, Shirt, Jotter, Pen];
-const SIZES = ["S", "M", "L", "XL", "XXL"];
-const EMPTY = { name: "", email: "", phone: "", city: "", organisation: "", firstTime: "", accommodation: "", merch: "", size: "", website: "" };
+const ORDER = ["name", "email", "phone", "city", "firstTime", "accommodation", "merch"];
+const MERCH = ["Branded water bottle", "Branded jotter", "Pen"];
+const MERCH_ICONS = [Bottle, Jotter, Pen];
+const EMPTY = { name: "", email: "", phone: "", city: "", organisation: "", firstTime: "", accommodation: "", merch: "", website: "" };
 
 function validate(v) {
   const e = {};
@@ -19,7 +20,6 @@ function validate(v) {
   if (!["Yes", "No"].includes(v.firstTime)) e.firstTime = "Choose Yes or No.";
   if (!["Yes", "No"].includes(v.accommodation)) e.accommodation = "Choose Yes or No.";
   if (!MERCH.includes(v.merch)) e.merch = "Choose one merchandise preference.";
-  if (v.merch === "OBS T-shirt" && !SIZES.includes(v.size)) e.size = "Choose a T-shirt size.";
   return e;
 }
 
@@ -32,15 +32,15 @@ export default function RegisterForm() {
   const formRef = useRef(null);
   const doneRef = useRef(null);
   const busy = useRef(false);
+  const router = useRouter();
 
   useEffect(() => {
     if (status === "success" || status === "already") doneRef.current?.focus();
   }, [status]);
 
   function set(field, value) {
-    const clearSize = field === "merch" && value !== "OBS T-shirt";
-    setValues((v) => ({ ...v, [field]: value, ...(clearSize ? { size: "" } : {}) }));
-    setErrors((e) => ({ ...e, [field]: undefined, ...(clearSize ? { size: undefined } : {}) }));
+    setValues((v) => ({ ...v, [field]: value }));
+    setErrors((e) => ({ ...e, [field]: undefined }));
     if (status === "error") setStatus("idle");
   }
 
@@ -61,13 +61,20 @@ export default function RegisterForm() {
         body: JSON.stringify({
           name: values.name, email: values.email, phone: values.phone, city: values.city,
           org: values.organisation, first: values.firstTime, accom: values.accommodation,
-          merch: values.merch === "OBS T-shirt" ? `OBS T-shirt (${values.size})` : values.merch,
+          merch: values.merch,
           website: values.website,
         }),
       });
       const data = await res.json().catch(() => ({}));
+      const already = !res.ok && data.error === "already_registered";
+      // On phones and tablets the confirmation gets its own page.
+      if ((res.ok || already) && matchMedia("(max-width: 1100px), (pointer: coarse)").matches) {
+        try { sessionStorage.setItem("obs-registered", JSON.stringify({ name: values.name, seat: data.seat || "", already, message: data.message || "" })); } catch {}
+        router.push("/registered");
+        return;
+      }
       if (res.ok) { setSeat(data.seat || ""); setStatus("success"); }
-      else if (data.error === "already_registered") { setMessage(data.message); setStatus("already"); }
+      else if (already) { setMessage(data.message); setStatus("already"); }
       else { setMessage(data.message || "Something went wrong. Please try again."); setStatus("error"); }
     } catch {
       setMessage("We couldn’t reach the server. Check your connection and try again.");
@@ -111,22 +118,7 @@ export default function RegisterForm() {
   );
 
   if (status === "success" || status === "already") {
-    const ok = status === "success";
-    return (
-      <div className="registration-form success-state">
-        {ok ? <Check size={48} /> : <Alert size={48} />}
-        <h3 ref={doneRef} tabIndex={-1}>{ok ? "YOU’RE IN." : "YOU’RE ALREADY IN."}</h3>
-        {ok && seat && (
-          <div className="seat-card">
-            <span>Your seat number</span>
-            <strong>{seat}</strong>
-          </div>
-        )}
-        <p>{ok ? "Your place is saved. We’ve sent a confirmation with your seat number to your email. Please keep it for check-in." : message}</p>
-        <p className="eyebrow">JANUARY 2, 2027 · 9 AM–5 PM WAT<br />IBADAN, NIGERIA</p>
-        <button className="primary-action" onClick={again}>Register someone else <Undo size={18} /></button>
-      </div>
-    );
+    return <SuccessPanel ok={status === "success"} seat={seat} message={message} name={values.name} headingRef={doneRef} onAgain={again} />;
   }
 
   return (
@@ -167,22 +159,6 @@ export default function RegisterForm() {
             })}
           </div>
           {err("merch")}
-          {values.merch === "OBS T-shirt" && (
-            <fieldset className="size-group">
-              <legend>T-shirt size</legend>
-              <div className="size-options">
-                {SIZES.map((s) => (
-                  <label key={s} className={values.size === s ? "checked" : ""}>
-                    <input type="radio" className="sr-only" name="size" value={s} checked={values.size === s}
-                      onChange={() => set("size", s)} required aria-invalid={!!errors.size}
-                      aria-describedby={errors.size ? "error-size" : undefined} />
-                    {s}
-                  </label>
-                ))}
-              </div>
-              {err("size")}
-            </fieldset>
-          )}
           <p className="form-hint">Preference only. Pricing and availability to be confirmed.</p>
         </fieldset>
         {/* Hidden from people; bots that fill it are ignored by the server */}
@@ -208,5 +184,26 @@ export default function RegisterForm() {
       </p>
       <p className="form-hint">Your details are only used to coordinate conference attendance.</p>
     </form>
+  );
+}
+
+export function SuccessPanel({ ok = true, seat, message, name, headingRef, onAgain, againHref }) {
+  return (
+    <div className="registration-form success-state">
+      {ok ? <Check size={48} /> : <Alert size={48} />}
+      <h3 ref={headingRef} tabIndex={-1}>{ok ? "YOU’RE IN." : "YOU’RE ALREADY IN."}</h3>
+      {ok && seat && (
+        <div className="seat-card">
+          <span>Your seat number</span>
+          <strong>{seat}</strong>
+        </div>
+      )}
+      <p>{ok ? "Your place is saved. We’ve sent a confirmation with your seat number to your email. Please keep it for check-in." : message}</p>
+      <p className="eyebrow">JANUARY 9, 2027 · 9 AM–5 PM WAT<br />SCRIPTURE UNION HOUSE, SAMONDA, IBADAN</p>
+      {ok && <ShareCard defaultName={name} />}
+      {againHref
+        ? <a className="primary-action" href={againHref}>Register someone else <Undo size={18} /></a>
+        : <button className="primary-action" onClick={onAgain}>Register someone else <Undo size={18} /></button>}
+    </div>
   );
 }

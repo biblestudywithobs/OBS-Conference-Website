@@ -1,12 +1,5 @@
 import { register, tooMany, storeMode, normEmail, normPhone } from "../../../lib/registrations";
-
-// Event details used in the confirmation email (keep in sync with app/page.js).
-const EVENT = {
-  name: "OBS Conference",
-  date: "January 2, 2027",
-  time: "9 AM–5 PM WAT",
-  city: "Ibadan, Nigeria",
-};
+import { EVENT, confirmationEmail } from "../../../lib/confirmationEmail";
 
 // Escape user input before putting it into HTML
 const esc = (s = "") =>
@@ -29,40 +22,6 @@ async function sendEmail({ to, subject, html, text, replyTo }) {
   } catch (err) {
     return { ok: false, error: err?.message || String(err) };
   }
-}
-
-function confirmationEmail(name, seat) {
-  const n = esc(name);
-  return {
-    subject: `You're registered for ${EVENT.name}`,
-    text: [
-      `Hi ${name},`,
-      "",
-      `Your seat at ${EVENT.name} is saved.`,
-      "",
-      `Seat number: ${seat}`,
-      "Please keep this email; you'll be asked for your seat number at check-in.",
-      "",
-      `Date: ${EVENT.date}`,
-      `Time: ${EVENT.time}`,
-      `Where: ${EVENT.city}. Venue details coming soon.`,
-      "",
-      "See you there,",
-      "The OBS Team",
-    ].join("\n"),
-    html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1a1a1a">
-  <p>Hi ${n},</p>
-  <p>Your seat at <strong>${EVENT.name}</strong> is saved.</p>
-  <p style="margin:20px 0;padding:14px 18px;border:2px dashed #1D6340;border-radius:10px;display:inline-block">
-     <span style="font-size:13px;color:#555">Seat number</span><br>
-     <strong style="font-size:26px;letter-spacing:1px;color:#1D6340">${esc(seat)}</strong></p>
-  <p style="font-size:14px;color:#555">Please keep this email; you'll be asked for your seat number at check-in.</p>
-  <p><strong>Date:</strong> ${EVENT.date}<br>
-     <strong>Time:</strong> ${EVENT.time}<br>
-     <strong>Where:</strong> ${EVENT.city}. Venue details coming soon.</p>
-  <p>See you there,<br>The OBS Team</p>
-</div>`,
-  };
 }
 
 function teamEmail(body, seat) {

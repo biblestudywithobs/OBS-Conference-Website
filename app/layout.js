@@ -1,8 +1,21 @@
 import "./globals.css";
 
+const DESCRIPTION = "Enter the Word. Find your place. OBS Conference ’27 — January 9, 2027, Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria. Registration is free.";
+const OG_IMAGE = { url: "/og-hero.jpg", width: 1200, height: 630, alt: "The Word is worth gathering around — OBS Conference ’27" };
+
 export const metadata = {
+  metadataBase: new URL("https://conference.biblestudywithobs.com"),
   title: "OBS Conference ’27",
-  description: "Enter the Word. Find your place. OBS Conference ’27 — January 2, 2027, Ibadan, Nigeria. Registration is free.",
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "OBS Conference ’27",
+    title: "OBS Conference ’27 — Register free",
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", title: "OBS Conference ’27 — Register free", description: DESCRIPTION, images: [OG_IMAGE.url] },
 };
 
 export const viewport = { themeColor: "#071B12" };
@@ -13,7 +26,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
       </head>
       <body>{children}</body>
     </html>

@@ -1,6 +1,6 @@
 export default function Intro() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:grid-cols-[1.4fr_1fr] md:items-center">
+    <section id="invitation" className="mx-auto grid max-w-6xl scroll-mt-20 gap-6 px-6 py-10 md:gap-10 md:py-20 md:grid-cols-[1.4fr_1fr] md:items-center">
       <h2 className="font-display text-5xl uppercase leading-[0.95] text-red md:text-7xl">
         Come with questions. Leave with a deeper understanding.
       </h2>
