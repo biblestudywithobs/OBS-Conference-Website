@@ -3,7 +3,7 @@
 The website for **OBS Conference ’27**, a one-day gathering by Open Bible School.
 
 > Bring your Bible. Bring your questions. Come as you are.
-> **January 2, 2027 · 9 AM–5 PM WAT · Ibadan, Nigeria · Registration is free**
+> **January 9, 2027 · 9 AM–5 PM WAT · Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria · Registration is free**
 
 A single landing page: hero, conference overview (our story and vision), what to
 expect, facilitators, registration form and footer.
@@ -95,7 +95,7 @@ The form posts JSON to `/api/register` (`app/api/register/route.js`, storage in 
 
 ```json
 { "name": "", "email": "", "phone": "", "city": "", "otherCity": "",
-  "org": "", "first": "Yes|No", "accom": "Yes|No", "merch": "OBS T-shirt" }
+  "org": "", "first": "Yes|No", "accom": "Yes|No", "merch": "Pen" }
 ```
 
 - **Seat numbers:** every registration gets the next seat number (`OBS27-0001`, `OBS27-0002`, …). It is shown
@@ -179,8 +179,9 @@ root app and the folder is removed.
 - [ ] Set the Supabase and Resend keys in the hosting settings
 - [ ] Add the "What to expect" overview photo (`public/images/expect.jpg`)
 - [ ] Facilitator names and photos
-- [ ] Venue and arrival details
-- [ ] Contact email and real social links (Instagram, YouTube, WhatsApp)
+- [x] Venue: Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria
+- [x] Contact: conference@biblestudywithobs.com  · Samuel 0701 803 5589, Peace 0812 085 2841, Ife 0704 072 5483, Dara 0811 156 4010
+- [x] Social links: Instagram, LinkedIn, TikTok
 - [ ] Decide on hosting (e.g. Vercel) and a domain
 - [ ] Retire the `frontend/` version
 

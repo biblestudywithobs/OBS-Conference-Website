@@ -1,21 +1,20 @@
-import { FaInstagram, FaYoutube, FaWhatsapp } from "react-icons/fa";
+import { FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa";
 
-// TODO: replace each "#" with the real link once the team has them
 const socials = [
   {
     label: "Instagram",
-    href: "#",
+    href: "https://www.instagram.com/openbibleschool",
     icon: <FaInstagram />,
   },
   {
-    label: "YouTube",
-    href: "#",
-    icon: <FaYoutube />,
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/bible-study-with-obs/",
+    icon: <FaLinkedin />,
   },
   {
-    label: "WhatsApp",
-    href: "#",
-    icon: <FaWhatsapp />,
+    label: "TikTok",
+    href: "https://www.tiktok.com/@openbibleschool",
+    icon: <FaTiktok />,
   },
 ];
 
@@ -24,7 +23,7 @@ export default function Footer() {
     <footer className="bg-forest px-6 pt-14 text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
         <div>
-          <p className="font-display text-5xl text-gold">OBS</p>
+          <img src="/images/obs-logo-footer.png" alt="OBS — Open Bible School" className="h-12 w-auto" />
           <p className="mt-2 text-sm">A gathering by Open Bible School.</p>
           <p className="mt-2 max-w-xs text-xs text-cream/70">
             Opening the Scriptures. Growing in understanding. Making room for one another.
@@ -36,10 +35,10 @@ export default function Footer() {
             Make a day of it
           </h4>
           <ul className="mt-3 space-y-1 text-sm text-cream/80">
-            <li>January 2, 2027</li>
+            <li>January 9, 2027</li>
             <li>9 AM–5 PM WAT</li>
-            <li>Ibadan, Nigeria</li>
-            <li className="text-xs text-cream/60">Venue announcement coming soon.</li>
+            <li>Scripture Union House, Samonda,</li>
+            <li>Ibadan, Oyo State, Nigeria</li>
           </ul>
         </div>
 
@@ -47,14 +46,27 @@ export default function Footer() {
           <h4 className="text-[11px] font-semibold uppercase tracking-widest text-gold">
             Stay in the conversation
           </h4>
-          <p className="mt-3 text-sm text-cream/80">Contact email · to be announced</p>
+          <p className="mt-3 text-sm text-cream/80">
+            <a href="mailto:conference@biblestudywithobs.com" className="underline underline-offset-2 hover:text-gold">conference@biblestudywithobs.com</a>
+            <br />
+            Samuel · <a href="https://wa.me/2347018035589" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347018035589" className="underline underline-offset-2 hover:text-gold">0701 803 5589</a>
+            <br />
+            Peace · <a href="https://wa.me/2348120852841" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348120852841" className="underline underline-offset-2 hover:text-gold">0812 085 2841</a>
+            <br />
+            Ife · <a href="https://wa.me/2347040725483" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347040725483" className="underline underline-offset-2 hover:text-gold">0704 072 5483</a>
+            <br />
+            Dara · <a href="https://wa.me/2348111564010" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348111564010" className="underline underline-offset-2 hover:text-gold">0811 156 4010</a>
+          </p>
 
           <ul className="mt-5 flex gap-6">
             {socials.map(({ label, href, icon }) => (
               <li key={label}>
                 <a
                   href={href}
-                  className="flex flex-col items-center gap-2 text-cream/80 transition-colors duration-300 hover:text-gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open Bible School on ${label}`}
+                  className="flex flex-col items-start gap-2 text-cream/80 transition-colors duration-300 hover:text-gold"
                 >
                   {icon}
                   <span className="text-xs">{label}</span>

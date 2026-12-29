@@ -6,9 +6,30 @@ const cities = [
   "Port Harcourt", "Sokoto", "Uyo", "Warri", "Yola",
 ];
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-const merch = ["Branded bottle", "OBS T-shirt", "Branded jotter", "Pen"];
+const merch = ["Branded bottle", "Branded jotter", "Pen"];
+
+// Merch line icons (same as obsconference.netlify.app: 24px grid, 1.7 stroke)
+const merchIcons: Record<string, ReactNode> = {
+  "Branded bottle": <path d="M12 2c0 6-8 9-8 14a8 8 0 0 0 16 0c0-5-8-8-8-14Z" />,
+  "Branded jotter": (
+    <>
+      <rect x="5" y="3" width="15" height="18" rx="2" />
+      <path d="M9 3v18M2 7h5m-5 5h5m-5 5h5" />
+    </>
+  ),
+  Pen: <path d="m15 4 5 5M4 20l4-1L21 6l-4-4L4 15v5ZM12 21h9" />,
+};
+
+function MerchIcon({ item }: { item: string }) {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {merchIcons[item]}
+    </svg>
+  );
+}
 
 const inputClass =
   "mt-1 w-full rounded-sm border border-green/20 bg-white/60 px-3 py-2.5 text-sm font-normal text-ink outline-none placeholder:text-green/40 focus:border-green focus:ring-2 focus:ring-green/30";
@@ -120,11 +141,10 @@ export default function Register() {
             understand His Word more deeply. We would love to have you with us.
           </p>
           <ul className="mt-8 space-y-3 border-t border-cream/20 pt-6 text-sm">
-            <li>January 2, 2027 · 9 AM–5 PM WAT</li>
-            <li>Ibadan, Nigeria</li>
+            <li>January 9, 2027 · 9 AM–5 PM WAT</li>
+            <li>Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria</li>
             <li>Registration is FREE</li>
           </ul>
-          <p className="mt-6 text-xs text-cream/70">Exact venue and arrival details to be confirmed.</p>
         </div>
 
         <div className="rounded-sm bg-cream p-6 shadow-xl md:p-8">
@@ -167,13 +187,14 @@ export default function Register() {
                 <legend className="text-[11px] font-semibold uppercase tracking-widest text-green">
                   Choose one merchandise preference
                 </legend>
-                <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="mt-2 grid grid-cols-3 gap-2">
                   {merch.map((item) => (
                     <label
                       key={item}
-                      className="flex cursor-pointer items-center justify-center rounded-sm border border-green/20 bg-white/60 px-2 py-5 text-center text-xs font-semibold text-green has-checked:border-green has-checked:bg-green has-checked:text-cream"
+                      className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-sm border border-green/20 bg-white/60 px-2 py-5 text-center text-xs font-semibold text-green has-checked:border-green has-checked:bg-green has-checked:text-cream"
                     >
                       <input type="radio" name="merch" value={item} required className="sr-only" />
+                      <MerchIcon item={item} />
                       {item}
                     </label>
                   ))}

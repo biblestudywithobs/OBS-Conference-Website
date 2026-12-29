@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import RegisterForm from "./RegisterForm";
 import Cursor from "./Cursor";
@@ -59,26 +59,6 @@ const ACTIVITIES = [
 ];
 const POINTS = [[32, 52], [16, 33], [60, 30], [86, 34]];
 
-const STORY = [
-  "OBS Conference is an annual gathering organised by Open Bible School (OBS), born out of a deep hunger for God's Word and a desire to know, understand, and rightly interpret the Scriptures.",
-  "The story of OBS dates back to 2020, when what started as a small gathering of a few friends in a living room gradually became something much more. We would come together, sometimes from morning until night, to study God's Word, exploring deep biblical and theological concepts such as Christology, Pneumatology, Soteriology, and Hermeneutics. It was a community of friends united by one thing: an insatiable desire to know God through His Word.",
-  "Over the years, that hunger continued to grow. In 2026, we felt a burden to make this experience open to more people, extending beyond our immediate circle of friends and creating a space where anyone with a genuine desire to study and understand the Bible could participate. This conviction gave birth to Open Bible School (OBS).",
-  "OBS Conference is an extension of that original vision: bringing people together to study the Bible, ask questions, engage in meaningful conversations, and grow in their understanding of God's Word.",
-  "We envision an environment where biblical learning goes beyond surface-level knowledge, encouraging participants to think deeply, engage with Scripture, challenge their understanding, and develop a lifelong commitment to studying the Word.",
-  "The conference is open to everyone who desires to know God more deeply, grow in their understanding of Scripture, and become more intentional about living out His Word.",
-  "Our desire is simple: that everyone who attends leaves with a deeper understanding of the Scriptures, a greater love for God, and a renewed commitment to being a student of His Word.",
-];
-// Each word gets a delay so the text "writes" itself in over WRITE_MS.
-const WRITE_MS = 10000;
-const TOTAL = STORY.reduce((n, p) => n + p.length + 1, 0);
-const WORDS = (() => {
-  let at = 0;
-  return STORY.map((p) => p.split(" ").map((word) => {
-    const delay = (at / TOTAL) * WRITE_MS, duration = ((word.length + 1) / TOTAL) * WRITE_MS;
-    at += word.length + 1;
-    return { word, delay, duration };
-  }));
-})();
 
 const SECTIONS = [
   ["top", "The Word Is Worth Gathering Around"],
@@ -92,7 +72,11 @@ const SECTIONS = [
 ];
 
 // Official links: fill in when available; until then the icons show as "coming soon".
-const SOCIAL_LINKS = { Instagram: null, YouTube: null, WhatsApp: null };
+const SOCIAL_LINKS = {
+  Instagram: "https://www.instagram.com/openbibleschool",
+  LinkedIn: "https://www.linkedin.com/company/bible-study-with-obs/",
+  TikTok: "https://www.tiktok.com/@openbibleschool",
+};
 
 function PrimaryAction({ children, href = "#register" }) {
   return <a href={href} className="primary-action">{children}<ArrowUpRight size={18} /></a>;
@@ -101,73 +85,28 @@ function PrimaryAction({ children, href = "#register" }) {
 function Facts() {
   return (
     <dl className="b-facts">
-      {[["WHEN", "January 2, 2027"], ["TIME", "9 AM–5 PM WAT"], ["WHERE", "Ibadan, Nigeria"], ["YOUR INVITATION", "Registration is FREE"]].map(([k, v]) => (
+      {[["WHEN", "January 9, 2027"], ["TIME", "9 AM–5 PM WAT"], ["WHERE", "Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria"], ["YOUR INVITATION", "Registration is FREE"]].map(([k, v]) => (
         <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
       ))}
     </dl>
   );
 }
 
-function Overview({ reduced }) {
-  const ref = useRef(null);
-  const [state, setState] = useState("waiting"); // waiting | writing | complete
-
-  useEffect(() => {
-    const mq = matchMedia("(prefers-reduced-motion: reduce)");
-    const check = () => { if (mq.matches || reduced) setState("complete"); };
-    check();
-    mq.addEventListener("change", check);
-    return () => mq.removeEventListener("change", check);
-  }, [reduced]);
-
-  useEffect(() => {
-    if (state !== "waiting" || !ref.current) return;
-    if (!("IntersectionObserver" in window)) { setState("complete"); return; }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { setState((s) => (s === "waiting" ? "writing" : s)); io.disconnect(); }
-    }, { threshold: 0, rootMargin: "0px 0px -18% 0px" });
-    io.observe(ref.current.querySelector(".overview-book"));
-    return () => io.disconnect();
-  }, [state]);
-
-  useEffect(() => {
-    if (state !== "writing") return;
-    const t = setTimeout(() => setState("complete"), WRITE_MS);
-    return () => clearTimeout(t);
-  }, [state]);
-
+function Overview() {
   return (
-    <section ref={ref} className="b-overview section-pad" id="threshold" aria-labelledby="threshold-heading" data-writing-state={state}>
+    <section className="b-overview section-pad" id="threshold" aria-labelledby="threshold-heading">
       <div className="overview-heading">
         <h2 id="threshold-heading">CONFERENCE OVERVIEW</h2>
-        <button className="overview-reveal" type="button" aria-controls="overview-story" onClick={() => setState("complete")} aria-disabled={state === "complete"}>
-          {state === "complete" ? "Full story visible" : "Show Full Story"} <span aria-hidden="true">↗</span>
-        </button>
       </div>
-      <div className="overview-book" id="overview-story">
-        {[[0, 1, 2], [3, 4, 5, 6]].map((paras, page) => (
-          <article key={page} className={`overview-page overview-page-${page + 1}`} aria-label={`Conference overview, page ${page + 1} of 2`}>
-            <div className="overview-running-head" aria-hidden="true">
-              <span>OPEN BIBLE SCHOOL</span><span>{page === 0 ? "OUR STORY" : "OUR VISION"}</span>
-            </div>
-            <div className="overview-prose">
-              {paras.map((p) => (
-                <p key={p}>
-                  <span className="overview-accessible">{STORY[p]}</span>
-                  <span aria-hidden="true">
-                    {WORDS[p].map(({ word, delay, duration }, i) => (
-                      <Fragment key={i}>
-                        <span className="overview-word" style={{ "--ink-delay": `${delay}ms`, "--ink-duration": `${duration}ms` }}>{word}</span>
-                        {i < WORDS[p].length - 1 ? " " : ""}
-                      </Fragment>
-                    ))}
-                  </span>
-                </p>
-              ))}
-            </div>
-            <div className="overview-folio" aria-hidden="true"><span>OBS CONFERENCE ’27</span><span>0{page + 1}</span></div>
-          </article>
-        ))}
+      <div className="overview-video">
+        <video className="overview-video-desktop" controls playsInline preload="metadata" poster="/assets/conference-overview-poster.jpg">
+          <source src="/assets/conference-overview.mp4" type="video/mp4" />
+          Your browser can’t play this video.
+        </video>
+        <video className="overview-video-mobile" controls playsInline preload="metadata" poster="/assets/conference-overview-mobile-poster.jpg">
+          <source src="/assets/conference-overview-mobile.mp4" type="video/mp4" />
+          Your browser can’t play this video.
+        </video>
       </div>
     </section>
   );
@@ -218,7 +157,6 @@ function Gathering() {
               <div><span>0{i + 1}</span><Icon size={22} /></div>
               <h3>{a.title}</h3>
               <p>{a.description}</p>
-              <span className="activity-discover">{sel === i ? "Selected activity" : "Explore this moment"}<ArrowUpRight size={16} /></span>
             </button>
           );
         })}
@@ -234,7 +172,7 @@ function SocialIcons() {
         const href = SOCIAL_LINKS[name];
         const style = { "--social-icon": `url("${uri}")` };
         return href ? (
-          <a key={name} href={href} aria-label={name} className="social-icon" style={style}><span aria-hidden="true" /></a>
+          <a key={name} href={href} target="_blank" rel="noopener noreferrer" aria-label={`Open Bible School on ${name}`} className="social-icon" style={style}><span aria-hidden="true" /></a>
         ) : (
           <span key={name} role="img" aria-label={`${name} — official link coming soon`} title={`${name} — official link coming soon`}
             className="social-icon unavailable" style={style}><span aria-hidden="true" /></span>
@@ -245,32 +183,26 @@ function SocialIcons() {
 }
 
 // Reduced motion: device setting, overridable from the footer toggle (remembered in this browser).
+// Motion follows the device's "reduce motion" setting (or ?motion=reduced for testing).
 function useMotion() {
   const [system, setSystem] = useState(false);
-  const [choice, setChoice] = useState(null);
+  const [forced, setForced] = useState(false);
   useEffect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     setSystem(mq.matches);
-    try {
-      if (new URLSearchParams(location.search).get("motion") === "reduced") setChoice(true);
-      else { const s = localStorage.getItem("obs-b-motion"); if (s !== null) setChoice(s === "reduced"); }
-    } catch {}
+    try { setForced(new URLSearchParams(location.search).get("motion") === "reduced"); } catch {}
+    try { localStorage.removeItem("obs-b-motion"); } catch {} // drop the old footer toggle's saved choice
     const on = () => setSystem(mq.matches);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
   }, []);
-  const reduced = choice ?? system;
+  const reduced = forced || system;
   useEffect(() => { document.documentElement.dataset.motion = reduced ? "reduced" : "full"; }, [reduced]);
-  const toggle = () => setChoice((c) => {
-    const next = !(c ?? system);
-    try { localStorage.setItem("obs-b-motion", next ? "reduced" : "full"); } catch {}
-    return next;
-  });
-  return [reduced, toggle];
+  return reduced;
 }
 
 export default function Site() {
-  const [reduced, toggleMotion] = useMotion();
+  const reduced = useMotion();
   const desktop = useDesktop();
   const [menu, setMenu] = useState(false);
   const menuBtn = useRef(null);
@@ -342,7 +274,7 @@ export default function Site() {
           </div>
         </section>
 
-        <Overview reduced={reduced} />
+        <Overview />
         <Gathering />
 
         <section className="b-seat section-pad" id="seat" aria-labelledby="seat-heading">
@@ -374,11 +306,10 @@ export default function Site() {
             <h2 id="register-heading" tabIndex={-1}>{COPY.registrationHeading}</h2>
             <p>{COPY.registration}</p>
             <ul className="visit-details">
-              <li><Calendar />January 2, 2027 · 9 AM–5 PM WAT</li>
-              <li><Pin />Ibadan, Nigeria</li>
+              <li><Calendar />January 9, 2027 · 9 AM–5 PM WAT</li>
+              <li><Pin />Scripture Union House, Samonda, Ibadan, Oyo State, Nigeria</li>
               <li><Ticket />Registration is FREE</li>
             </ul>
-            <p className="small-note">Exact venue and arrival details to be confirmed.</p>
           </div>
           <RegisterForm />
         </section>
@@ -391,20 +322,17 @@ export default function Site() {
           </div>
           <div>
             <p className="eyebrow">MAKE A DAY OF IT</p>
-            <p>January 2, 2027<br />9 AM–5 PM WAT<br />Ibadan, Nigeria</p>
-            <p className="small-note">Venue announcement coming soon.</p>
+            <p>January 9, 2027<br />9 AM–5 PM WAT<br />Scripture Union House, Samonda,<br />Ibadan, Oyo State, Nigeria</p>
           </div>
           <div>
             <p className="eyebrow">STAY IN THE CONVERSATION</p>
-            <p>Contact email · to be announced</p>
+            <p><a href="mailto:conference@biblestudywithobs.com">conference@biblestudywithobs.com</a><br />Samuel · <a href="https://wa.me/2347018035589" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347018035589">0701 803 5589</a><br />Peace · <a href="https://wa.me/2348120852841" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348120852841">0812 085 2841</a><br />Ife · <a href="https://wa.me/2347040725483" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2347040725483">0704 072 5483</a><br />Dara · <a href="https://wa.me/2348111564010" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 2348111564010">0811 156 4010</a></p>
             <SocialIcons />
-            <p className="small-note">Official contact links coming soon.</p>
           </div>
           <div className="footer-bottom">
             <span>© 2027 Open Bible School</span>
             <span>ENTER THE WORD. FIND YOUR PLACE.</span>
             <button onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}>Back to top ↑</button>
-            <button aria-pressed={reduced} onClick={toggleMotion}>Reduce motion: {reduced ? "on" : "off"}</button>
           </div>
         </footer>
       </main>
